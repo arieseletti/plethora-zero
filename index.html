@@ -3,251 +3,524 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PLETHORA // ZERO — Where Shopping Fuels Relief & Giving Costs Zero (#theworldhasplenty)</title>
-  <meta name="description" content="Start your normal Amazon, eBay, or AliExpress order through ZERO. Standard retailer commissions are redirected toward individuals experiencing a tight month at $0.00 cost to you.">
+  <title>PLETHORA // ZERO — Everyday Shopping That Funds Quiet Relief (#theworldhasplenty)</title>
+  <meta name="description" content="Start your normal online shopping through ZERO. Standard retail commissions are redirected toward $250 household micro-grants at $0.00 extra cost to you.">
   <link rel="canonical" href="https://theworldhasplenty.org/">
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#c106d5">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="ZERO">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%23c106d5%22/><text x=%2250%25%22 y=%2255%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23ffffff%22 font-family=%22sans-serif%22 font-weight=%22900%22 font-size=%2252%22>Z</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-alabaster: #FAF9F6;
-      --bg-card: #FFFFFF;
-      --brand-pink: #c106d5;
-      --brand-pink-dark: #9604a6;
-      --brand-pink-soft: #fdf2ff;
-      --brand-pink-border: #f3c6f8;
-      --ink-dark: #0f172a;
-      --ink-body: #334155;
-      --ink-muted: #64748b;
-      --border-hairline: #e2e8f0;
+      --bg-page: #FFFFFF;
+      --bg-subtle: #FAF8FB;
+      --bg-tint: #FDF4FF;
+      --pink: #c106d5;
+      --pink-dark: #9604a6;
+      --pink-line: #f0ccf5;
+      --ink: #111827;
+      --body: #374151;
+      --muted: #6b7280;
+      --line: #e5e7eb;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background-color: var(--bg-alabaster);
-      color: var(--ink-dark);
+
+    html, body {
+      overflow-x: clip;
+      background-color: var(--bg-page);
+      color: var(--ink);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.6;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
+
     .serif { font-family: 'Newsreader', Georgia, serif; }
-    .top-bar {
-      background: var(--ink-dark);
-      color: #ffffff;
+
+    /* Remove the entire top install bar automatically once launched from Home Screen */
+    @media all and (display-mode: standalone), all and (display-mode: fullscreen), all and (display-mode: minimal-ui) {
+      #installStrip {
+        display: none !important;
+      }
+    }
+
+    /* Quiet Install Strip (Pink-on-White, dismissible, auto-hidden when installed) */
+    .install-strip {
+      background: var(--bg-tint);
+      border-bottom: 1px solid var(--pink-line);
       padding: 10px 20px;
       font-size: 13px;
+      color: var(--body);
+    }
+    .install-strip-inner {
+      max-width: 920px;
+      margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
       flex-wrap: wrap;
-      gap: 10px;
-      border-bottom: 3px solid var(--brand-pink);
     }
-    .top-bar-left { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 260px; }
-    .pulse-dot {
-      width: 8px; height: 8px; background: var(--brand-pink); border-radius: 50%; flex-shrink: 0;
-      box-shadow: 0 0 0 4px rgba(193, 6, 213, 0.3);
-    }
-    .top-bar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pill-btn {
-      background: rgba(255,255,255,0.12);
-      color: #ffffff;
-      border: 1px solid rgba(255,255,255,0.22);
-      padding: 5px 12px;
+    .install-strip strong { color: var(--pink); font-weight: 600; }
+    .install-actions { display: flex; align-items: center; gap: 10px; }
+    .install-btn {
+      background: var(--bg-page);
+      color: var(--pink);
+      border: 1px solid var(--pink);
+      padding: 5px 13px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: all 0.18s;
       white-space: nowrap;
     }
-    .pill-btn:hover, .pill-btn.active { background: var(--brand-pink); border-color: var(--brand-pink); }
-    .container { max-width: 980px; margin: 0 auto; padding: 28px 20px 80px; }
+    .install-btn:hover { background: var(--pink); color: #ffffff; }
+    .dismiss-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+    .dismiss-btn:hover { color: var(--ink); }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 32px 20px 84px;
+    }
+
+    /* Calm Editorial Header */
     header {
-      display: flex; justify-content: space-between; align-items: flex-end;
-      padding-bottom: 16px; border-bottom: 1px solid var(--border-hairline);
-      margin-bottom: 34px; flex-wrap: wrap; gap: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 52px;
+      flex-wrap: wrap;
+      gap: 18px;
     }
     .brand-mark { display: flex; flex-direction: column; text-decoration: none; }
-    .brand-title { font-weight: 900; font-size: 18px; letter-spacing: 0.14em; color: var(--ink-dark); }
-    .brand-title span { color: var(--brand-pink); }
-    .brand-sub { font-size: 12px; color: var(--brand-pink); font-weight: 700; letter-spacing: 0.04em; margin-top: 2px; }
+    .brand-title {
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: 0.16em;
+      color: var(--pink);
+    }
+    .brand-title span { color: var(--ink); font-weight: 500; }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+      letter-spacing: 0.02em;
+    }
 
-    /* Clean Editorial Navigation */
     .nav-bar {
-      display: flex; align-items: center; gap: 22px;
-      overflow-x: auto; -webkit-overflow-scrolling: touch;
-      scrollbar-width: none; padding-bottom: 2px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
     }
-    .nav-bar::-webkit-scrollbar { display: none; }
     .nav-link {
-      position: relative; background: none; border: none; padding: 6px 0 8px;
-      font-family: inherit; font-size: 14px; font-weight: 600; color: var(--ink-muted);
-      cursor: pointer; white-space: nowrap; transition: color 0.2s;
+      position: relative;
+      background: none;
+      border: none;
+      padding: 4px 0 6px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 0.18s;
     }
-    .nav-link:hover { color: var(--ink-dark); }
-    .nav-link.active { color: var(--ink-dark); font-weight: 700; }
+    .nav-link:hover { color: var(--pink); }
+    .nav-link.active { color: var(--pink); font-weight: 600; }
     .nav-link.active::after {
-      content: ''; position: absolute; left: 0; right: 0; bottom: 0;
-      height: 2px; background: var(--brand-pink); border-radius: 2px;
+      content: '';
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 1.5px;
+      background: var(--pink);
     }
-    .nav-divider { width: 1px; height: 14px; background: var(--border-hairline); flex-shrink: 0; }
-    .nav-link.subtle { font-weight: 500; color: var(--ink-muted); font-size: 13.5px; }
-    .nav-link.subtle:hover, .nav-link.subtle.active { color: var(--brand-pink); }
+    .nav-divider { width: 1px; height: 13px; background: var(--line); }
 
-    @media (max-width: 640px) {
-      header { flex-direction: column; align-items: stretch; gap: 14px; padding-bottom: 12px; }
-      .nav-bar { gap: 16px; justify-content: space-between; width: 100%; }
-      .nav-link { font-size: 13.5px; }
-      .nav-divider { display: none; }
+    /* Hero */
+    .hero {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 38px;
     }
-
-    .hero { text-align: center; max-width: 720px; margin: 0 auto 32px; }
     .eyebrow {
-      display: inline-block; background: var(--brand-pink-soft); color: var(--brand-pink);
-      border: 1px solid var(--brand-pink-border); padding: 4px 14px; border-radius: 999px;
-      font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 14px;
+      display: inline-block;
+      color: var(--pink);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
     }
-    .hero h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.15; font-weight: 600; color: var(--ink-dark); margin-bottom: 14px; }
-    .hero p { font-size: 16.5px; color: var(--ink-body); max-width: 600px; margin: 0 auto; }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.16;
+      font-weight: 500;
+      color: var(--pink);
+      margin-bottom: 16px;
+      letter-spacing: -0.015em;
+    }
+    .hero p {
+      font-size: 16px;
+      color: var(--body);
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* Clean Single-Bar Launcher */
     .launcher-card {
-      background: var(--bg-card); border: 2px solid var(--brand-pink); border-radius: 16px;
-      padding: 26px; box-shadow: 0 14px 36px rgba(193, 6, 213, 0.08); margin-bottom: 26px;
+      background: var(--bg-page);
+      border: 1px solid var(--pink-line);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 10px 32px rgba(193, 6, 213, 0.05);
+      margin-bottom: 18px;
     }
-    .search-row { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+    .search-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
     .search-input {
-      flex: 1; min-width: 230px; padding: 14px 16px; border: 1.5px solid #cbd5e1;
-      border-radius: 10px; font-size: 15.5px; color: var(--ink-dark); background: var(--bg-alabaster);
+      flex: 1 1 250px;
+      min-width: 0;
+      padding: 14px 16px;
+      border: 1px solid #d1d5db;
+      border-radius: 9px;
+      font-size: 15px;
+      color: var(--ink);
+      background: var(--bg-subtle);
     }
-    .search-input:focus { outline: none; border-color: var(--brand-pink); background: #fff; }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--pink);
+      background: #ffffff;
+    }
     .store-select {
-      padding: 14px 15px; border: 1.5px solid #cbd5e1; border-radius: 10px;
-      font-size: 14px; font-weight: 700; color: var(--ink-dark); background: #fff; cursor: pointer;
+      padding: 14px 14px;
+      border: 1px solid #d1d5db;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      background: #ffffff;
+      cursor: pointer;
+      min-width: 170px;
     }
+    .store-select:focus { outline: none; border-color: var(--pink); }
     .launch-btn {
-      padding: 14px 22px; background: var(--brand-pink); color: #ffffff;
-      border: none; border-radius: 10px; font-size: 15px; font-weight: 800; cursor: pointer;
-      box-shadow: 0 4px 14px rgba(193, 6, 213, 0.28); transition: background 0.2s;
-      text-decoration: none; display: inline-block; text-align: center;
+      padding: 14px 22px;
+      background: var(--pink);
+      color: #ffffff;
+      border: none;
+      border-radius: 9px;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+      white-space: nowrap;
     }
-    .launch-btn:hover { background: var(--brand-pink-dark); }
-    .quick-cats { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; font-size: 12px; color: var(--ink-muted); }
-    .cat-chip {
-      background: var(--bg-alabaster); border: 1px solid #cbd5e1; padding: 5px 11px;
-      border-radius: 6px; font-size: 12px; font-weight: 600; color: var(--ink-dark); cursor: pointer;
+    .launch-btn:hover { background: var(--pink-dark); }
+    .launch-btn.outline {
+      background: #ffffff;
+      color: var(--pink);
+      border: 1px solid var(--pink);
     }
-    .cat-chip:hover { background: var(--brand-pink-soft); border-color: var(--brand-pink); color: var(--brand-pink); }
-    .merchant-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px; padding-top: 18px; border-top: 1px solid var(--border-hairline);
+    .launch-btn.outline:hover { background: var(--bg-tint); }
+
+    .launcher-note {
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
     }
-    .merchant-tile {
-      border: 1px solid var(--border-hairline); border-radius: 12px; padding: 18px;
-      background: var(--bg-alabaster); display: flex; flex-direction: column;
-      justify-content: space-between; cursor: pointer; transition: all 0.2s; text-decoration: none; color: inherit;
+    .launcher-note a { color: var(--pink); font-weight: 600; text-decoration: none; }
+    .launcher-note a:hover { text-decoration: underline; }
+
+    /* Institutional Governance & Ledger Strip */
+    .ledger-strip {
+      background: var(--bg-subtle);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 26px 28px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+      align-items: center;
+      margin: 28px 0 24px;
     }
-    .merchant-tile:hover {
-      border-color: var(--brand-pink); background: #fff; transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(193, 6, 213, 0.1);
+    .ledger-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      color: var(--pink);
+      margin-bottom: 6px;
     }
-    .merchant-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-    .merchant-name { font-weight: 800; font-size: 16px; color: var(--ink-dark); }
-    .merchant-tag {
-      font-size: 11px; font-weight: 700; background: #dcfce7; color: #166534;
-      padding: 2px 8px; border-radius: 4px;
+    .ledger-heading {
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 8px;
+      line-height: 1.3;
     }
-    .merchant-desc { font-size: 13px; color: var(--ink-muted); margin-bottom: 14px; }
-    .merchant-cta { font-size: 13px; font-weight: 800; color: var(--brand-pink); }
-    .pool-strip {
-      background: #ffffff; border: 1px solid var(--border-hairline); border-radius: 14px;
-      padding: 22px 26px; display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 20px; margin-bottom: 26px;
+    .ledger-sub { font-size: 14px; color: var(--body); }
+    .ledger-metrics {
+      border-left: 1px solid var(--line);
+      padding-left: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
-    .pool-info { flex: 1; min-width: 260px; }
-    .pool-title { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--brand-pink); margin-bottom: 4px; }
-    .pool-sub { font-size: 14px; color: var(--ink-body); }
-    .pool-quiet-link {
-      display: inline-block; margin-top: 8px; font-size: 12.5px; color: var(--ink-muted);
-      background: none; border: none; padding: 0; cursor: pointer; font-family: inherit;
-      text-decoration: underline; text-underline-offset: 3px;
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      gap: 12px;
     }
-    .pool-quiet-link:hover { color: var(--brand-pink); }
-    .pool-bar-wrap { flex: 1; min-width: 260px; }
-    .pool-bar-labels { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 6px; color: var(--ink-dark); }
-    .pool-bar-bg { width: 100%; height: 10px; background: #f1f5f9; border-radius: 999px; overflow: hidden; }
-    .pool-bar-fill { width: 68%; height: 100%; background: linear-gradient(90deg, #c106d5, #ec4899); border-radius: 999px; transition: width 0.4s ease; }
+    .metric-label { color: var(--muted); }
+    .metric-val { font-weight: 600; color: var(--ink); text-align: right; }
+    .metric-val.pink { color: var(--pink); }
+    .quiet-link {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--pink);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .quiet-link:hover { text-decoration: underline; }
+
+    /* Monthly Ledger + Journal Dispatch Box */
     .digest-box {
-      background: var(--brand-pink-soft); border: 1px solid var(--brand-pink-border);
-      border-radius: 14px; padding: 24px; display: flex; justify-content: space-between;
-      align-items: center; flex-wrap: wrap; gap: 16px;
+      background: var(--bg-tint);
+      border: 1px solid var(--pink-line);
+      border-radius: 12px;
+      padding: 26px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
     }
-    .digest-text { flex: 1; min-width: 260px; }
-    .digest-text h3 { font-size: 17px; font-weight: 800; color: var(--ink-dark); margin-bottom: 4px; }
-    .digest-text p { font-size: 13.5px; color: var(--ink-body); }
+    .digest-text { flex: 1 1 280px; }
+    .digest-text h3 { font-size: 18px; font-weight: 600; color: var(--pink); margin-bottom: 6px; }
+    .digest-text p { font-size: 13.5px; color: var(--body); }
     .digest-form { display: flex; gap: 8px; flex-wrap: wrap; }
-    .digest-input { padding: 11px 14px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; min-width: 230px; background: #fff; }
-    .digest-btn { padding: 11px 18px; background: var(--ink-dark); color: #fff; border: none; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .digest-input {
+      padding: 11px 14px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 14px;
+      min-width: 220px;
+      background: #ffffff;
+    }
+    .digest-input:focus { outline: none; border-color: var(--pink); }
+    .digest-btn {
+      padding: 11px 18px;
+      background: var(--pink);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .digest-btn:hover { background: var(--pink-dark); }
+
+    /* Tabs & Cards */
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 20px; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
     .narrow-wrap { max-width: 560px; margin: 0 auto; }
-    .info-card { background: #fff; border: 1px solid var(--border-hairline); border-radius: 14px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; }
-    .info-card h3 { font-size: 19px; line-height: 1.3; margin-bottom: 10px; color: var(--ink-dark); }
-    .info-card p { font-size: 14.5px; color: var(--ink-body); margin-bottom: 16px; }
-    .article-meta { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--brand-pink); margin-bottom: 8px; }
-    .article-read-link { font-size: 13.5px; font-weight: 700; color: var(--brand-pink); text-decoration: none; }
+    .info-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .info-card h3 { font-size: 19px; line-height: 1.32; margin-bottom: 10px; color: var(--ink); font-weight: 600; }
+    .info-card p { font-size: 14.5px; color: var(--body); margin-bottom: 16px; }
+    .article-meta {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--pink);
+      margin-bottom: 8px;
+    }
+    .article-read-link { font-size: 13.5px; font-weight: 600; color: var(--pink); text-decoration: none; }
     .article-read-link:hover { text-decoration: underline; }
+
     .form-stack { display: flex; flex-direction: column; gap: 12px; }
     .form-input {
-      width: 100%; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 8px;
-      font-size: 14px; background: var(--bg-alabaster); color: var(--ink-dark);
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 14px;
+      background: var(--bg-subtle);
+      color: var(--ink);
     }
-    .form-input:focus { outline: none; border-color: var(--brand-pink); background: #fff; }
+    .form-input:focus { outline: none; border-color: var(--pink); background: #ffffff; }
+
     .tier-stack { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
     .tier-btn {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 13px 16px; border: 1.5px solid var(--brand-pink-border); border-radius: 10px;
-      background: var(--brand-pink-soft); color: var(--ink-dark); text-decoration: none;
-      font-weight: 700; font-size: 14px; transition: all 0.2s;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 16px;
+      border: 1px solid var(--pink-line);
+      border-radius: 9px;
+      background: var(--bg-tint);
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.18s;
     }
-    .tier-btn:hover { border-color: var(--brand-pink); background: #fff; transform: translateY(-1px); }
-    .tier-price { background: var(--brand-pink); color: #fff; padding: 4px 10px; border-radius: 6px; font-size: 12.5px; font-weight: 800; }
+    .tier-btn:hover { border-color: var(--pink); background: #ffffff; }
+    .tier-price {
+      background: var(--pink);
+      color: #ffffff;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
     .qty-note {
-      background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 10px;
-      padding: 13px 15px; font-size: 13px; color: var(--ink-body); margin-bottom: 14px; line-height: 1.5;
+      background: var(--bg-subtle);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 14px 16px;
+      font-size: 13px;
+      color: var(--body);
+      margin-bottom: 14px;
+      line-height: 1.55;
     }
+
+    /* Modals */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72);
-      display: none; place-items: center; z-index: 1000; padding: 16px;
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.56);
+      display: none;
+      place-items: center;
+      z-index: 1000;
+      padding: 16px;
     }
     .modal-backdrop.open { display: grid; }
     .modal-card {
-      background: #fff; border: 2px solid var(--brand-pink); border-radius: 16px;
-      max-width: 480px; width: 100%; padding: 28px; text-align: center;
-      box-shadow: 0 20px 50px rgba(193, 6, 213, 0.22);
+      background: #ffffff;
+      border: 1px solid var(--pink-line);
+      border-radius: 14px;
+      max-width: 460px;
+      width: 100%;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(17, 24, 39, 0.18);
     }
-    .progress-track { width: 100%; height: 6px; background: #f1f5f9; border-radius: 99px; overflow: hidden; margin: 14px 0; }
-    .progress-bar { width: 0%; height: 100%; background: var(--brand-pink); transition: width 1.2s linear; }
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      background: #f3f4f6;
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 16px 0;
+    }
+    .progress-bar { width: 0%; height: 100%; background: var(--pink); transition: width 0.9s linear; }
+    .close-chip {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--body);
+      cursor: pointer;
+    }
+    .close-chip:hover { border-color: var(--pink); color: var(--pink); }
+
     footer {
-      margin-top: 60px; padding-top: 24px; border-top: 1px solid var(--border-hairline);
-      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-      font-size: 12.5px; color: var(--ink-muted);
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .footer-links a:hover { color: var(--pink); }
+
+    @media (max-width: 720px) {
+      header { flex-direction: column; align-items: stretch; gap: 14px; margin-bottom: 36px; }
+      .nav-bar { gap: 14px; }
+      .nav-divider { display: none; }
+      .launcher-card { padding: 18px; }
+      .store-select, .launch-btn { width: 100%; }
+      .ledger-strip { grid-template-columns: 1fr; padding: 20px; }
+      .ledger-metrics { border-left: none; border-top: 1px solid var(--line); padding-left: 0; padding-top: 16px; }
+      .digest-box { padding: 20px; }
+      .digest-input { min-width: 0; flex: 1 1 180px; }
     }
   </style>
+  <!-- AGGREGATOR_SCRIPT_SLOT: Paste your single Skimlinks or Sovrn Commerce <script> tag here once approved -->
 </head>
 <body>
 
-  <div class="top-bar">
-    <div class="top-bar-left">
-      <span class="pulse-dot"></span>
-      <span><strong>About to shop? Tap ZERO first.</strong> Add it to your home screen next to your shopping apps—open your store through ZERO and the retailer's commission funds relief.</span>
-    </div>
-    <div class="top-bar-actions">
-      <button class="pill-btn" onclick="openModal('pwaModal')">📲 Add to Home Screen</button>
-      <button class="pill-btn" id="pushBtn" onclick="enableQuietReminders()">🔔 Friday Reminder</button>
+  <div class="install-strip" id="installStrip">
+    <div class="install-strip-inner">
+      <span><strong>Keep ZERO beside your shopping apps.</strong> Open it first when you shop online—your checkout stays the same, and the retail commission funds relief.</span>
+      <div class="install-actions">
+        <button class="install-btn" onclick="openModal('pwaModal')">Add to Home Screen</button>
+        <button class="dismiss-btn" aria-label="Dismiss banner" onclick="dismissInstallStrip()">&times;</button>
+      </div>
     </div>
   </div>
 
@@ -255,155 +528,131 @@
     <header>
       <a href="/" class="brand-mark">
         <span class="brand-title">PLETHORA <span>//</span> ZERO</span>
-        <span class="brand-sub">#theworldhasplenty &mdash; Where shopping fuels relief, and giving costs zero</span>
+        <span class="brand-sub">#theworldhasplenty &mdash; Everyday shopping that funds quiet relief</span>
       </a>
       <nav class="nav-bar" aria-label="Main navigation">
         <button class="nav-link active" id="nav-shopTab" onclick="switchTab('shopTab', this)">Shop with ZERO</button>
         <button class="nav-link" id="nav-journalTab" onclick="switchTab('journalTab', this)">Journal</button>
         <button class="nav-link" id="nav-reliefTab" onclick="switchTab('reliefTab', this)">Request Relief</button>
+        <a class="nav-link" href="/transparency/">Transparency</a>
         <span class="nav-divider" aria-hidden="true"></span>
-        <button class="nav-link subtle" id="nav-contributeTab" onclick="switchTab('contributeTab', this)">Contribute</button>
+        <button class="nav-link" id="nav-contributeTab" onclick="switchTab('contributeTab', this)">Contribute</button>
       </nav>
     </header>
 
     <!-- TAB 1: SHOP WITH ZERO -->
     <section id="shopTab" class="tab-panel active">
       <div class="hero">
-        <span class="eyebrow">0% Added Cost &bull; 100% Standard Commission Redirected</span>
+        <span class="eyebrow">0% Added Cost &middot; Opt-In Commission Routing</span>
         <h1 class="serif">The world has plenty.<br>Sometimes resources just need help moving around.</h1>
-        <p>Start your everyday online purchase below. It opens your normal store or mobile app, changes nothing about your price, and redirects the built-in retail commission toward someone having a tight month.</p>
+        <p>Start your everyday online purchase below. Your store opens normally, your price never changes, and standard retail referral commissions are routed toward $250 household micro-grants.</p>
       </div>
 
       <div class="launcher-card">
         <form onsubmit="handleSearchLaunch(event)">
           <div class="search-row">
-            <input type="text" id="shopQuery" class="search-input" placeholder="What are you buying today? (e.g., paper towels, vitamins, charger, gifts)...">
-            <select id="storeChoice" class="store-select">
-              <option value="amazon">Amazon (Opens App / Site)</option>
-              <option value="ebay">eBay (Verified Deals)</option>
-              <option value="aliexpress">AliExpress (Direct Wholesale)</option>
+            <input type="text" id="shopQuery" class="search-input" placeholder="Search an item—or leave blank to open the store directly...">
+            <select id="storeChoice" class="store-select" aria-label="Select a store">
+              <optgroup label="Direct Partners">
+                <option value="amazon">Amazon</option>
+                <option value="ebay">eBay</option>
+                <option value="aliexpress">AliExpress</option>
+              </optgroup>
+              <optgroup label="Everyday Retailers">
+                <option value="target">Target</option>
+                <option value="walmart">Walmart</option>
+                <option value="wayfair">Wayfair</option>
+                <option value="bestbuy">Best Buy</option>
+                <option value="sephora">Sephora</option>
+                <option value="nike">Nike</option>
+                <option value="nordstrom">Nordstrom</option>
+                <option value="macys">Macy's</option>
+                <option value="dell">Dell</option>
+              </optgroup>
             </select>
             <button type="submit" class="launch-btn">Launch with ZERO &rarr;</button>
           </div>
         </form>
-
-        <div class="quick-cats">
-          <span>Quick-Launch Essentials:</span>
-          <button class="cat-chip" onclick="quickLaunch('Amazon', 'vitamins supplements glutamine')">💊 Vitamins &amp; Supplements</button>
-          <button class="cat-chip" onclick="quickLaunch('Amazon', 'household essentials paper towels')">🧻 Household Essentials</button>
-          <button class="cat-chip" onclick="quickLaunch('Amazon', 'phone charger cables tech')">💻 Tech &amp; Cables</button>
-          <button class="cat-chip" onclick="quickLaunch('Amazon', 'coffee groceries pantry')">☕ Pantry &amp; Groceries</button>
-          <button class="cat-chip" onclick="quickLaunch('Amazon', 'todays deals')">🎁 Today's Deals</button>
-        </div>
-
-        <div class="merchant-grid">
-          <div class="merchant-tile" onclick="directStoreLaunch('Amazon', 'https://www.amazon.com/?tag=preferredoutc-20')">
-            <div>
-              <div class="merchant-top">
-                <span class="merchant-name">Amazon</span>
-                <span class="merchant-tag">● Deep-Links to App</span>
-              </div>
-              <p class="merchant-desc">Everyday household refills, groceries, supplements, tech, and Prime orders.</p>
-            </div>
-            <div class="merchant-cta">Start Amazon Session &rarr;</div>
-          </div>
-
-          <div class="merchant-tile" onclick="directStoreLaunch('eBay', 'https://ebay.us/Gy9KfL')">
-            <div>
-              <div class="merchant-top">
-                <span class="merchant-name">eBay</span>
-                <span class="merchant-tag">● Global Partner</span>
-              </div>
-              <p class="merchant-desc">Certified refurbished electronics, auto parts, collectibles, and brand outlets.</p>
-            </div>
-            <div class="merchant-cta">Start eBay Session &rarr;</div>
-          </div>
-
-          <div class="merchant-tile" onclick="directStoreLaunch('AliExpress', 'https://s.click.aliexpress.com/e/_c4Ptg7xH')">
-            <div>
-              <div class="merchant-top">
-                <span class="merchant-name">AliExpress</span>
-                <span class="merchant-tag">● Up to 9% Routed</span>
-              </div>
-              <p class="merchant-desc">Direct-from-manufacturer home gadgets, lighting, accessories, and supplies.</p>
-            </div>
-            <div class="merchant-cta">Start AliExpress Session &rarr;</div>
-          </div>
+        <div class="launcher-note">
+          <span>Explicit opt-in only—ZERO never hijacks creator links, injects coupons, or tracks you across the web.</span>
+          <a href="/disclosure/">Affiliate Disclosure &rarr;</a>
         </div>
       </div>
 
-      <div class="pool-strip">
-        <div class="pool-info">
-          <div class="pool-title">Active Micro-Grant Pool // #theworldhasplenty</div>
-          <div class="pool-sub">Every checkout builds the next <strong>$250.00 Household Grocery &amp; Utility Micro-Grant</strong>—distributed quietly with zero hoops or proof of hardship.</div>
-          <button class="pool-quiet-link" onclick="switchTab('contributeTab', document.getElementById('nav-contributeTab'))">Shopping covers the pool—prefer to top it up directly? Contribute here &rarr;</button>
+      <div class="ledger-strip">
+        <div>
+          <div class="ledger-title">Governance &amp; Quarterly Allocation Ledger</div>
+          <h2 class="serif ledger-heading">Private enterprise speed, public quarterly accounting.</h2>
+          <p class="ledger-sub">PLETHORA operates as a Canadian for-profit social enterprise so micro-grants reach ordinary households directly without bureaucratic delays. Every quarter, settled commissions, operating overhead, and deployed relief are published openly.</p>
+          <a href="/transparency/" class="quiet-link">Why we are a social enterprise &amp; view Q4 2026 Ledger &rarr;</a>
         </div>
-        <div class="pool-bar-wrap">
-          <div class="pool-bar-labels">
-            <span>Current Micro-Grant Pool Progress</span>
-            <span id="sessionCountText">Active Community Sessions</span>
+        <div class="ledger-metrics">
+          <div class="metric-row">
+            <span class="metric-label">Standard Micro-Grant</span>
+            <span class="metric-val">$250.00 CAD / USD</span>
           </div>
-          <div class="pool-bar-bg">
-            <div class="pool-bar-fill" id="poolFill"></div>
+          <div class="metric-row">
+            <span class="metric-label">Shopper Added Cost</span>
+            <span class="metric-val pink">$0.00</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">Inaugural Ledger</span>
+            <span class="metric-val">Q4 2026 (Pub. Jan 2027)</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">Hardship Proof Required</span>
+            <span class="metric-val">None</span>
           </div>
         </div>
       </div>
 
       <div class="digest-box">
         <div class="digest-text">
-          <h3>Receive the Monthly Quiet Impact Ledger</h3>
-          <p>No spam. No fundraising guilt. Just a brief monthly note showing how everyday shopping sessions were turned into quiet breathing room for real households.</p>
+          <h3>Receive the Monthly Quiet Ledger &amp; Journal Dispatch</h3>
+          <p>One calm monthly email with real snapshots of how everyday shopping sessions turned into household relief, our most useful buying guides and restock notes from the Journal, and quiet updates—zero spam or guilt.</p>
         </div>
         <form class="digest-form" onsubmit="saveLedgerEmail(event)">
           <input type="email" id="ledgerEmail" class="digest-input" required placeholder="Enter your email address...">
-          <button type="submit" class="digest-btn" id="ledgerBtn">Join the Ledger</button>
+          <button type="submit" class="digest-btn" id="ledgerBtn">Join the Dispatch</button>
         </form>
       </div>
     </section>
 
-    <!-- TAB 2: JOURNAL (AUTO-POPULATED ARTICLES) -->
+    <!-- TAB 2: JOURNAL -->
     <section id="journalTab" class="tab-panel">
       <div class="hero">
-        <span class="eyebrow">The ZERO Journal // #theworldhasplenty</span>
+        <span class="eyebrow">The ZERO Journal</span>
         <h1 class="serif">Practical Buying Guides &amp; Household Notes.</h1>
-        <p>Honest breakdowns of everyday essentials, smarter restock habits, and ways to stretch a household budget—while routing standard retail commissions into community relief at $0.00 extra cost.</p>
+        <p>Straightforward comparisons of everyday essentials, restock math, and refurbished gear—helping households stretch budgets while routing standard retail commissions into micro-grants.</p>
       </div>
       <div id="journalGrid" class="grid-2">
         <div class="info-card">
           <div>
-            <div class="article-meta">Featured Note</div>
-            <h3>Looking for an AmazonSmile Alternative in 2026?</h3>
-            <p>When Amazon discontinued AmazonSmile, everyday shoppers lost a frictionless way to support households during normal checkout. ZERO restores that exact habit at $0.00 extra cost.</p>
+            <div class="article-meta">Editorial Note</div>
+            <h3>The Zero-Cost AmazonSmile Alternative in 2026</h3>
+            <p>When AmazonSmile closed in 2023, shoppers lost a frictionless way to redirect retail spend into community relief. ZERO restores that exact habit without changing how or where you shop.</p>
           </div>
-          <button class="launch-btn" onclick="directStoreLaunch('Amazon', 'https://www.amazon.com/?tag=preferredoutc-20')">Launch Amazon via ZERO &rarr;</button>
-        </div>
-        <div class="info-card">
-          <div>
-            <div class="article-meta">Browse Full Archive</div>
-            <h3>View All Published Articles</h3>
-            <p>Explore our full library of household restock guides, refurbished tech comparisons, and everyday essentials.</p>
-          </div>
-          <a href="/articles/" class="launch-btn" style="background:var(--ink-dark);">Open Full Journal Archive &rarr;</a>
+          <a href="/articles/" class="launch-btn">Open Full Journal Archive &rarr;</a>
         </div>
       </div>
     </section>
 
-    <!-- TAB 3: REQUEST RELIEF (STANDALONE) -->
+    <!-- TAB 3: REQUEST RELIEF -->
     <section id="reliefTab" class="tab-panel">
       <div class="hero">
-        <span class="eyebrow">Quiet &bull; Simple &bull; Dignified &bull; Intentional</span>
+        <span class="eyebrow">Quiet &middot; Simple &middot; Dignified</span>
         <h1 class="serif">We do not rank need. We do not require proof.</h1>
-        <p>PLETHORA (#theworldhasplenty) was founded on a simple observation: people having a tight month shouldn't have to prove they're suffering just to get a little breathing room.</p>
+        <p>PLETHORA was built on a straightforward premise: people having a tight month should not have to perform their hardship just to receive a little breathing room.</p>
       </div>
 
       <div class="narrow-wrap">
-        <div class="info-card" style="border-top:4px solid var(--brand-pink);">
+        <div class="info-card" style="border-top:3px solid var(--pink);">
           <h3>Experiencing a Tight Month? Request Quiet Relief</h3>
-          <p>No emotional essays, no bank statements, and no proof of hardship. Enter your details once below to be placed in the automated monthly $250 micro-grant draw pool. Duplicate entries are automatically merged.</p>
+          <p>No emotional essays, no bank statements, and no verification hoops. Enter your details once below to join the automated monthly $250 micro-grant draw pool. Duplicate entries are automatically merged.</p>
           <form class="form-stack" onsubmit="submitReliefApplication(event)">
             <input type="text" id="appName" class="form-input" required placeholder="Full Name">
             <input type="email" id="appEmail" class="form-input" required placeholder="Email Address (for micro-grant claim link)">
-            <input type="tel" id="appPhone" class="form-input" required placeholder="Cellular Phone Number (e.g., +1 416-555-0199)">
+            <input type="tel" id="appPhone" class="form-input" required placeholder="Mobile Phone Number (e.g., +1 416-555-0199)">
             <input type="text" id="appRegion" class="form-input" required placeholder="City &amp; Country (e.g., Toronto, Canada)">
             <button type="submit" id="appSubmitBtn" class="launch-btn" style="width:100%;">Enter Quiet Relief Pool &rarr;</button>
           </form>
@@ -411,18 +660,18 @@
       </div>
     </section>
 
-    <!-- TAB 4: CONTRIBUTE (SUBTLE & OPTIONAL) -->
+    <!-- TAB 4: CONTRIBUTE -->
     <section id="contributeTab" class="tab-panel">
       <div class="hero">
         <span class="eyebrow">Optional Direct Support</span>
         <h1 class="serif">Shopping covers the pool. Direct backing speeds it up.</h1>
-        <p>You never need to donate to participate—starting your normal shopping through ZERO is enough. If you'd like to top up the monthly micro-grant pool directly, the options are here.</p>
+        <p>You never need to donate to participate—starting normal purchases through ZERO is enough. If you prefer to top up the monthly micro-grant pool directly, the options are below. Because PLETHORA is a private social enterprise rather than a registered charity, direct contributions are not tax-deductible.</p>
       </div>
 
       <div class="narrow-wrap">
-        <div class="info-card" style="border-top:4px solid var(--ink-dark);">
+        <div class="info-card" style="border-top:3px solid var(--pink);">
           <h3>Direct Relief Pool Contributions</h3>
-          <p>Choose a quiet monthly supporter tier or make a one-time contribution of any amount:</p>
+          <p>Select a quiet monthly supporter tier or make a one-time contribution of any amount:</p>
 
           <div class="tier-stack">
             <a href="https://buy.stripe.com/dRmcN59Ac9886ID5MO4sE00" target="_blank" rel="noopener" class="tier-btn">
@@ -440,44 +689,53 @@
           </div>
 
           <div class="qty-note">
-            <strong>Prefer a One-Time Contribution of Any Amount?</strong><br>
-            Our one-time link is built in <strong>$5 units</strong>. On the Stripe checkout screen, simply increase the <strong>Quantity</strong> box to choose your exact amount <em>(e.g., Qty 2 = $10, Qty 5 = $25, Qty 10 = $50, Qty 20 = $100)</em>.
+            <strong>One-Time Contribution of Any Amount:</strong><br>
+            Our one-time link uses <strong>$5 units</strong>. On the Stripe screen, adjust the <strong>Quantity</strong> field to set your exact amount <em>(e.g., Qty 2 = $10, Qty 5 = $25, Qty 10 = $50)</em>.
           </div>
 
-          <a href="https://buy.stripe.com/9B6eVdcMo8441oj0su4sE03" target="_blank" rel="noopener" class="launch-btn" style="width:100%;background:var(--ink-dark);">Make a One-Time Contribution ($5 Units) &rarr;</a>
+          <a href="https://buy.stripe.com/9B6eVdcMo8441oj0su4sE03" target="_blank" rel="noopener" class="launch-btn outline" style="width:100%;">Make a One-Time Contribution ($5 Units) &rarr;</a>
         </div>
       </div>
     </section>
 
     <footer>
-      <span>&copy; PLETHORA // ZERO (#theworldhasplenty). Where shopping fuels relief, and giving costs zero.</span>
-      <span><a href="/articles/" style="color:var(--ink-muted);text-decoration:none;margin-right:14px;">Journal Archive</a>Supported in part by <a href="https://preferredoutcomes.org" style="color:var(--brand-pink);font-weight:700;text-decoration:none;">Preferred Outcomes</a></span>
+      <div>
+        <div>&copy; 2026 PLETHORA // ZERO (#theworldhasplenty). Supported by ZERO and private commercial partners.</div>
+        <div style="margin-top:4px;">Contact: <a href="mailto:hello@theworldhasplenty.org" style="color:var(--pink);text-decoration:none;">hello@theworldhasplenty.org</a></div>
+      </div>
+      <div class="footer-links">
+        <a href="/articles/">Journal Archive</a>
+        <a href="/transparency/">Transparency &amp; Ledger</a>
+        <a href="/disclosure/">Affiliate Disclosure</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+      </div>
     </footer>
   </div>
 
   <!-- REDIRECT INTERSTITIAL MODAL -->
   <div class="modal-backdrop" id="redirectModal">
     <div class="modal-card">
-      <span class="eyebrow">✓ ZERO Commission Redirect Active</span>
-      <h2 class="serif" id="redirectStoreTitle" style="font-size:28px;margin-bottom:8px;">Opening Store...</h2>
-      <p style="font-size:14px;color:var(--ink-body);">Your session is tagged. Standard retailer commission from this checkout will be routed to the PLETHORA Relief Pool at <strong>$0.00 cost to you</strong>.</p>
+      <span class="eyebrow">ZERO Commission Routing Active</span>
+      <h2 class="serif" id="redirectStoreTitle" style="font-size:26px;margin-bottom:8px;color:var(--pink);">Opening Store...</h2>
+      <p style="font-size:14px;color:var(--body);">Your session is routed. Standard retail referral commissions from this checkout help fund $250 household micro-grants at <strong>$0.00 cost to you</strong>.</p>
       <div class="progress-track"><div class="progress-bar" id="redirectBar"></div></div>
-      <p style="font-size:12px;color:var(--ink-muted);">If your app or tab didn't open automatically, <a href="#" id="manualRedirectLink" target="_blank" rel="noopener" style="color:var(--brand-pink);font-weight:700;">click here to continue</a>.</p>
-      <button class="cat-chip" style="margin-top:14px;" onclick="closeModal('redirectModal')">Close Window</button>
+      <p style="font-size:12px;color:var(--muted);">If your app or tab did not open automatically, <a href="#" id="manualRedirectLink" target="_blank" rel="noopener sponsored" style="color:var(--pink);font-weight:600;">click here to continue</a>.</p>
+      <button class="close-chip" style="margin-top:14px;" onclick="closeModal('redirectModal')">Close Window</button>
     </div>
   </div>
 
   <!-- ADD TO HOME SCREEN MODAL -->
   <div class="modal-backdrop" id="pwaModal">
     <div class="modal-card">
-      <span class="eyebrow">The "Tap ZERO First" Habit</span>
-      <h2 class="serif" style="font-size:26px;margin-bottom:10px;">Make ZERO Your Doorway to Shopping</h2>
-      <p style="font-size:14px;color:var(--ink-body);text-align:left;margin-bottom:14px;">
-        Pinning ZERO doesn't run in the background—it puts the pink <strong>Z</strong> icon right where your shopping apps live. Whenever you think Amazon, eBay, or AliExpress, <strong>tap ZERO first</strong>, and we'll open your store with relief tracking active.<br><br>
-        <strong>On iPhone (Safari):</strong> Tap the <strong>Share</strong> icon at the bottom of your screen, then tap <strong>"Add to Home Screen"</strong>.<br><br>
-        <strong>On Android (Chrome):</strong> Tap the <strong>Three Dots (&vellip;)</strong> at the top right, then tap <strong>"Add to Home screen"</strong>.
+      <span class="eyebrow">Home Screen Shortcut</span>
+      <h2 class="serif" style="font-size:25px;margin-bottom:12px;color:var(--pink);">Keep ZERO Beside Your Shopping Apps</h2>
+      <p style="font-size:14px;color:var(--body);text-align:left;margin-bottom:16px;">
+        Pinning ZERO does not run in the background or monitor your browsing. It simply places the pink <strong>Z</strong> shortcut beside your shopping apps so opening stores through ZERO takes one tap.<br><br>
+        <strong>iPhone (Safari):</strong> Tap the <strong>Share</strong> icon at the bottom of your screen, then select <strong>"Add to Home Screen"</strong>.<br><br>
+        <strong>Android (Chrome):</strong> Tap the <strong>Menu (&vellip;)</strong> in the top right, then select <strong>"Add to Home screen"</strong>.
       </p>
-      <button class="launch-btn" onclick="closeModal('pwaModal')">Got It</button>
+      <button class="launch-btn" onclick="closeModal('pwaModal')">Done</button>
     </div>
   </div>
 
@@ -486,6 +744,42 @@
     const EBAY_LINK = 'https://ebay.us/Gy9KfL';
     const ALI_LINK = 'https://s.click.aliexpress.com/e/_c4Ptg7xH';
     const PLETHORA_WEBHOOK = 'https://hook.us2.make.com/rza1hdbpqwinr3lmqgimwf2h3cs9tw3o';
+
+    // Once approved by Sovrn Commerce or Skimlinks, paste your universal redirect prefix below:
+    // Example (Skimlinks): 'https://go.skimresources.com/?id=YOUR_ID&url='
+    // Example (Sovrn):     'https://redirect.viglink.com/?key=YOUR_KEY&u='
+    const AGGREGATOR_REDIRECT_PREFIX = '';
+
+    // Hide the entire top install strip if opened from Home Screen, installed, or dismissed
+    (function checkStandaloneMode() {
+      const strip = document.getElementById('installStrip');
+      if (!strip) return;
+
+      const isInstalled =
+        window.navigator.standalone === true ||
+        window.matchMedia('(display-mode: standalone)').matches ||
+        window.matchMedia('(display-mode: fullscreen)').matches ||
+        window.matchMedia('(display-mode: minimal-ui)').matches ||
+        document.referrer.includes('android-app://');
+
+      let wasDismissed = false;
+      try { wasDismissed = localStorage.getItem('plethora_install_dismissed') === '1'; } catch (e) {}
+
+      if (isInstalled || wasDismissed) {
+        strip.style.display = 'none';
+      }
+
+      window.addEventListener('appinstalled', () => {
+        strip.style.display = 'none';
+        try { localStorage.setItem('plethora_install_dismissed', '1'); } catch (e) {}
+      });
+    })();
+
+    function dismissInstallStrip() {
+      const strip = document.getElementById('installStrip');
+      if (strip) strip.style.display = 'none';
+      try { localStorage.setItem('plethora_install_dismissed', '1'); } catch (e) {}
+    }
 
     function switchTab(id, btn) {
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
@@ -498,58 +792,45 @@
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
+    function wrapWithAggregator(rawUrl, isDirect) {
+      if (isDirect || !AGGREGATOR_REDIRECT_PREFIX) return rawUrl;
+      return AGGREGATOR_REDIRECT_PREFIX + encodeURIComponent(rawUrl);
+    }
+
     function triggerRedirect(storeName, targetUrl) {
-      document.getElementById('redirectStoreTitle').textContent = 'Routing to ' + storeName + '...';
+      document.getElementById('redirectStoreTitle').textContent = 'Opening ' + storeName + '...';
       document.getElementById('manualRedirectLink').href = targetUrl;
       const bar = document.getElementById('redirectBar');
       bar.style.width = '0%';
       openModal('redirectModal');
       setTimeout(() => { bar.style.width = '100%'; }, 50);
-      setTimeout(() => { window.open(targetUrl, '_blank', 'noopener'); }, 950);
-    }
-
-    function directStoreLaunch(storeName, url) {
-      triggerRedirect(storeName, url);
-    }
-
-    function quickLaunch(storeName, keywords) {
-      const url = 'https://www.amazon.com/s?k=' + encodeURIComponent(keywords) + '&tag=' + AMAZON_TAG;
-      triggerRedirect(storeName, url);
+      setTimeout(() => { window.open(targetUrl, '_blank', 'noopener'); }, 850);
     }
 
     function handleSearchLaunch(e) {
       e.preventDefault();
       const q = document.getElementById('shopQuery').value.trim();
       const store = document.getElementById('storeChoice').value;
-      if (store === 'amazon') {
-        const url = q
-          ? 'https://www.amazon.com/s?k=' + encodeURIComponent(q) + '&tag=' + AMAZON_TAG
-          : 'https://www.amazon.com/?tag=' + AMAZON_TAG;
-        triggerRedirect('Amazon', url);
-      } else if (store === 'ebay') {
-        triggerRedirect('eBay', EBAY_LINK);
-      } else {
-        triggerRedirect('AliExpress', ALI_LINK);
-      }
-    }
+      const enc = encodeURIComponent(q);
 
-    function enableQuietReminders() {
-      if (!('Notification' in window)) {
-        openModal('pwaModal');
-        return;
-      }
-      Notification.requestPermission().then(permission => {
-        const btn = document.getElementById('pushBtn');
-        if (permission === 'granted') {
-          btn.textContent = '✓ Friday Reminders Active';
-          btn.classList.add('active');
-          new Notification('PLETHORA // ZERO (#theworldhasplenty)', {
-            body: 'Quiet reminders enabled! Whenever you shop online, tap ZERO first at theworldhasplenty.org.'
-          });
-        } else {
-          openModal('pwaModal');
-        }
-      });
+      const routes = {
+        amazon:    { name: 'Amazon',    direct: true,  url: q ? 'https://www.amazon.com/s?k=' + enc + '&tag=' + AMAZON_TAG : 'https://www.amazon.com/?tag=' + AMAZON_TAG },
+        ebay:      { name: 'eBay',      direct: true,  url: EBAY_LINK },
+        aliexpress:{ name: 'AliExpress',direct: true,  url: ALI_LINK },
+        target:    { name: 'Target',    direct: false, url: q ? 'https://www.target.com/s?searchTerm=' + enc : 'https://www.target.com/' },
+        walmart:   { name: 'Walmart',   direct: false, url: q ? 'https://www.walmart.com/search?q=' + enc : 'https://www.walmart.com/' },
+        wayfair:   { name: 'Wayfair',   direct: false, url: q ? 'https://www.wayfair.com/keyword.php?keyword=' + enc : 'https://www.wayfair.com/' },
+        bestbuy:   { name: 'Best Buy',  direct: false, url: q ? 'https://www.bestbuy.com/site/searchpage.jsp?st=' + enc : 'https://www.bestbuy.com/' },
+        sephora:   { name: 'Sephora',   direct: false, url: q ? 'https://www.sephora.com/search?keyword=' + enc : 'https://www.sephora.com/' },
+        nike:      { name: 'Nike',      direct: false, url: q ? 'https://www.nike.com/w?q=' + enc : 'https://www.nike.com/' },
+        nordstrom: { name: 'Nordstrom', direct: false, url: q ? 'https://www.nordstrom.com/sr?keyword=' + enc : 'https://www.nordstrom.com/' },
+        macys:     { name: "Macy's",    direct: false, url: q ? 'https://www.macys.com/shop/featured/' + enc : 'https://www.macys.com/' },
+        dell:      { name: 'Dell',      direct: false, url: q ? 'https://www.dell.com/en-us/search/' + enc : 'https://www.dell.com/' }
+      };
+
+      const target = routes[store] || routes.amazon;
+      const finalUrl = wrapWithAggregator(target.url, target.direct);
+      triggerRedirect(target.name, finalUrl);
     }
 
     function saveLedgerEmail(e) {
@@ -557,8 +838,8 @@
       const email = document.getElementById('ledgerEmail').value.trim();
       if (!email) return;
       const btn = document.getElementById('ledgerBtn');
-      btn.textContent = '✓ Joined Quiet Ledger';
-      btn.style.background = '#c106d5';
+      btn.textContent = 'Joined Dispatch';
+      btn.style.background = '#111827';
       const url = PLETHORA_WEBHOOK + '?role=SUPPORTER&email=' + encodeURIComponent(email);
       fetch(url, { mode: 'no-cors' });
     }
@@ -571,8 +852,8 @@
       const region = document.getElementById('appRegion').value.trim();
       if (!email || !name) return;
       const btn = document.getElementById('appSubmitBtn');
-      btn.textContent = '✓ Registered in Quiet Relief Pool';
-      btn.style.background = '#0f172a';
+      btn.textContent = 'Registered in Quiet Relief Pool';
+      btn.style.background = '#111827';
       btn.disabled = true;
       const url = PLETHORA_WEBHOOK
         + '?role=APPLICANT'
@@ -593,20 +874,20 @@
         grid.innerHTML = latest.map(a => `
           <article class="info-card">
             <div>
-              <div class="article-meta">${a.category} &bull; ${a.date}</div>
+              <div class="article-meta">${a.category} &middot; ${a.date}</div>
               <h3><a href="/articles/${a.slug}.html" style="color:inherit;text-decoration:none;">${a.title}</a></h3>
               <p>${a.summary}</p>
             </div>
             <a href="/articles/${a.slug}.html" class="article-read-link">Read full guide &rarr;</a>
           </article>
         `).join('') + `
-          <div class="info-card" style="background:var(--brand-pink-soft);border-color:var(--brand-pink-border);">
+          <div class="info-card" style="background:var(--bg-tint);border-color:var(--pink-line);">
             <div>
-              <div class="article-meta">Full Library (${articles.length} Guides)</div>
-              <h3>Browse the Complete Journal Archive</h3>
-              <p>Every buying guide, comparison, and household restock checklist published on PLETHORA // ZERO.</p>
+              <div class="article-meta">Complete Library (${articles.length} Guides)</div>
+              <h3>Browse the Full Journal Archive</h3>
+              <p>Every household buying guide, cost-per-use comparison, and everyday restock checklist published on PLETHORA // ZERO.</p>
             </div>
-            <a href="/articles/" class="launch-btn" style="background:var(--ink-dark);">View All ${articles.length} Articles &rarr;</a>
+            <a href="/articles/" class="launch-btn">View All ${articles.length} Articles &rarr;</a>
           </div>
         `;
       })
