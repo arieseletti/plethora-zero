@@ -49,7 +49,7 @@
       }
     }
 
-    /* Quiet Install Strip (Pink-on-White, dismissible, auto-hidden when installed) */
+    /* Quiet Install Strip (Pink-on-White, session-dismissible, permanently hidden when installed) */
     .install-strip {
       background: var(--bg-tint);
       border-bottom: 1px solid var(--pink-line);
@@ -193,7 +193,7 @@
     }
     .hero-link:hover { text-decoration: underline; }
 
-    /* Initiative 01 // ZERO Tool Card */
+    /* ZERO Flagship Mechanism Card */
     .launcher-card {
       background: var(--bg-page);
       border: 1px solid var(--pink-line);
@@ -573,7 +573,7 @@
       </nav>
     </header>
 
-    <!-- TAB 1: PLETHORA OVERVIEW + ACTIVE INITIATIVE (ZERO) -->
+    <!-- TAB 1: PLETHORA OVERVIEW + ZERO -->
     <section id="homeTab" class="tab-panel active">
       <div class="hero">
         <span class="eyebrow">PLETHORA // #theworldhasplenty</span>
@@ -582,35 +582,31 @@
         <a href="/about/" class="hero-link">Read our background, structure &amp; how relief moves &rarr;</a>
       </div>
 
-      <!-- ACTIVE INITIATIVE 01: ZERO -->
+      <!-- ZERO FLAGSHIP MECHANISM -->
       <div class="launcher-card" id="zero-tool">
         <div class="tool-header">
-          <span class="tool-kicker">Initiative 01 &middot; ZERO</span>
+          <span class="tool-kicker">ZERO &middot; Flagship Relief Mechanism</span>
           <span class="tool-badge">$0.00 Added Cost to Shoppers</span>
         </div>
         <h2 class="serif tool-title">Shop normally. Route the built-in retail commission into relief.</h2>
-        <p class="tool-desc">ZERO is PLETHORA's opt-in shopping doorway. Start your normal retail session below—your store opens as usual, your price stays identical, and standard referral commissions go directly into PLETHORA's relief pool.</p>
+        <p class="tool-desc">ZERO is PLETHORA's flagship mechanism for generating relief at zero cost to shoppers. Start your normal retail session below—your store opens as usual, your price stays identical, and standard referral commissions go directly into PLETHORA's relief pool.</p>
 
         <form onsubmit="handleSearchLaunch(event)">
           <div class="search-row">
             <input type="text" id="shopQuery" class="search-input" placeholder="Search an item—or leave blank to open the store directly...">
             <select id="storeChoice" class="store-select" aria-label="Select a store">
-              <optgroup label="Direct Partners">
-                <option value="amazon">Amazon</option>
-                <option value="ebay">eBay</option>
-                <option value="aliexpress">AliExpress</option>
-              </optgroup>
-              <optgroup label="Everyday Retailers">
-                <option value="target">Target</option>
-                <option value="walmart">Walmart</option>
-                <option value="wayfair">Wayfair</option>
-                <option value="bestbuy">Best Buy</option>
-                <option value="sephora">Sephora</option>
-                <option value="nike">Nike</option>
-                <option value="nordstrom">Nordstrom</option>
-                <option value="macys">Macy's</option>
-                <option value="dell">Dell</option>
-              </optgroup>
+              <option value="amazon">Amazon</option>
+              <option value="ebay">eBay</option>
+              <option value="aliexpress">AliExpress</option>
+              <option value="target">Target</option>
+              <option value="walmart">Walmart</option>
+              <option value="wayfair">Wayfair</option>
+              <option value="bestbuy">Best Buy</option>
+              <option value="sephora">Sephora</option>
+              <option value="nike">Nike</option>
+              <option value="nordstrom">Nordstrom</option>
+              <option value="macys">Macy's</option>
+              <option value="dell">Dell</option>
             </select>
             <button type="submit" class="launch-btn">Open Store via ZERO &rarr;</button>
           </div>
@@ -654,8 +650,8 @@
     <section id="journalTab" class="tab-panel">
       <div class="hero">
         <span class="eyebrow">The PLETHORA Journal</span>
-        <h1 class="serif">Practical Guides, Restock Math &amp; Initiative Notes.</h1>
-        <p>Grounded comparisons of everyday essentials, refurbished gear, and household budgeting—written to stretch real budgets while funding community relief through PLETHORA initiatives.</p>
+        <h1 class="serif">Practical Guides, Restock Math &amp; Household Notes.</h1>
+        <p>Grounded comparisons of everyday essentials, refurbished gear, and household budgeting—written to stretch real budgets while funding community relief through ZERO.</p>
       </div>
       <div id="journalGrid" class="grid-2">
         <div class="info-card">
@@ -782,7 +778,7 @@
     // Example (Sovrn):     'https://redirect.viglink.com/?key=YOUR_KEY&u='
     const AGGREGATOR_REDIRECT_PREFIX = '';
 
-    // Hide the entire top install strip if opened from Home Screen, installed, or dismissed
+    // Hide top install strip permanently when launched from Home Screen, or temporarily for this session if dismissed
     (function checkStandaloneMode() {
       const strip = document.getElementById('installStrip');
       if (!strip) return;
@@ -794,16 +790,15 @@
         window.matchMedia('(display-mode: minimal-ui)').matches ||
         document.referrer.includes('android-app://');
 
-      let wasDismissed = false;
-      try { wasDismissed = localStorage.getItem('plethora_install_dismissed') === '1'; } catch (e) {}
+      let sessionDismissed = false;
+      try { sessionDismissed = sessionStorage.getItem('plethora_install_hidden') === '1'; } catch (e) {}
 
-      if (isInstalled || wasDismissed) {
+      if (isInstalled || sessionDismissed) {
         strip.style.display = 'none';
       }
 
       window.addEventListener('appinstalled', () => {
         strip.style.display = 'none';
-        try { localStorage.setItem('plethora_install_dismissed', '1'); } catch (e) {}
       });
     })();
 
@@ -821,7 +816,7 @@
     function dismissInstallStrip() {
       const strip = document.getElementById('installStrip');
       if (strip) strip.style.display = 'none';
-      try { localStorage.setItem('plethora_install_dismissed', '1'); } catch (e) {}
+      try { sessionStorage.setItem('plethora_install_hidden', '1'); } catch (e) {}
     }
 
     function switchTab(id, btn) {
@@ -928,7 +923,7 @@
             <div>
               <div class="article-meta">Complete Library (${articles.length} Guides)</div>
               <h3>Browse the Full PLETHORA Journal</h3>
-              <p>Every household buying guide, cost-per-use comparison, and initiative note published by PLETHORA.</p>
+              <p>Every household buying guide, cost-per-use comparison, and household note published by PLETHORA.</p>
             </div>
             <a href="/articles/" class="launch-btn">View All ${articles.length} Articles &rarr;</a>
           </div>
