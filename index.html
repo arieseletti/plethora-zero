@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PLETHORA // ZERO — Everyday Shopping That Funds Quiet Relief (#theworldhasplenty)</title>
-  <meta name="description" content="Start your normal online shopping through ZERO. Standard retail commissions are redirected toward $250 household micro-grants at $0.00 extra cost to you.">
+  <title>PLETHORA (#theworldhasplenty) — Moving Existing Abundance Toward Quiet Relief</title>
+  <meta name="description" content="PLETHORA (#theworldhasplenty) is a Canadian for-profit social enterprise channeling everyday retail commissions via ZERO, direct contributions, and private commercial support into household micro-grants and direct relief.">
   <link rel="canonical" href="https://theworldhasplenty.org/">
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#c106d5">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="ZERO">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%23c106d5%22/><text x=%2250%25%22 y=%2255%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23ffffff%22 font-family=%22sans-serif%22 font-weight=%22900%22 font-size=%2252%22>Z</text></svg>">
+  <meta name="apple-mobile-web-app-title" content="PLETHORA">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%23c106d5%22/><text x=%2250%25%22 y=%2255%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23ffffff%22 font-family=%22sans-serif%22 font-weight=%22900%22 font-size=%2252%22>P</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
@@ -42,7 +42,7 @@
 
     .serif { font-family: 'Newsreader', Georgia, serif; }
 
-    /* Remove the entire top install bar automatically once launched from Home Screen */
+    /* Automatically remove the entire top install bar once launched from Home Screen */
     @media all and (display-mode: standalone), all and (display-mode: fullscreen), all and (display-mode: minimal-ui) {
       #installStrip {
         display: none !important;
@@ -112,16 +112,15 @@
     .brand-mark { display: flex; flex-direction: column; text-decoration: none; }
     .brand-title {
       font-weight: 700;
-      font-size: 17px;
-      letter-spacing: 0.16em;
+      font-size: 18px;
+      letter-spacing: 0.18em;
       color: var(--pink);
     }
-    .brand-title span { color: var(--ink); font-weight: 500; }
     .brand-sub {
       font-size: 12px;
       color: var(--muted);
       margin-top: 3px;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.03em;
     }
 
     .nav-bar {
@@ -158,15 +157,15 @@
     /* Hero */
     .hero {
       text-align: center;
-      max-width: 660px;
-      margin: 0 auto 38px;
+      max-width: 680px;
+      margin: 0 auto 42px;
     }
     .eyebrow {
       display: inline-block;
       color: var(--pink);
       font-size: 11.5px;
       font-weight: 600;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.13em;
       text-transform: uppercase;
       margin-bottom: 14px;
     }
@@ -181,17 +180,56 @@
     .hero p {
       font-size: 16px;
       color: var(--body);
-      max-width: 560px;
+      max-width: 580px;
       margin: 0 auto;
     }
+    .hero-link {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--pink);
+      text-decoration: none;
+    }
+    .hero-link:hover { text-decoration: underline; }
 
-    /* Clean Single-Bar Launcher */
+    /* Initiative 01 // ZERO Tool Card */
     .launcher-card {
       background: var(--bg-page);
       border: 1px solid var(--pink-line);
       border-radius: 14px;
-      padding: 22px;
+      padding: 26px;
       box-shadow: 0 10px 32px rgba(193, 6, 213, 0.05);
+      margin-bottom: 24px;
+    }
+    .tool-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .tool-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--pink);
+    }
+    .tool-badge {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .tool-title {
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .tool-desc {
+      font-size: 14px;
+      color: var(--body);
       margin-bottom: 18px;
     }
     .search-row {
@@ -250,7 +288,9 @@
     .launch-btn.outline:hover { background: var(--bg-tint); }
 
     .launcher-note {
-      margin-top: 12px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
       font-size: 12.5px;
       color: var(--muted);
       display: flex;
@@ -262,61 +302,54 @@
     .launcher-note a { color: var(--pink); font-weight: 600; text-decoration: none; }
     .launcher-note a:hover { text-decoration: underline; }
 
-    /* Institutional Governance & Ledger Strip */
-    .ledger-strip {
+    /* Two-Channel Relief Architecture Strip */
+    .mandate-strip {
       background: var(--bg-subtle);
       border: 1px solid var(--line);
       border-radius: 12px;
       padding: 26px 28px;
       display: grid;
-      grid-template-columns: 1.4fr 1fr;
+      grid-template-columns: 1fr 1fr;
       gap: 24px;
-      align-items: center;
-      margin: 28px 0 24px;
+      margin-bottom: 24px;
     }
-    .ledger-title {
+    .mandate-col h3 {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .mandate-col p {
+      font-size: 14px;
+      color: var(--body);
+      margin-bottom: 10px;
+    }
+    .mandate-kicker {
       font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.11em;
+      letter-spacing: 0.1em;
       color: var(--pink);
       margin-bottom: 6px;
     }
-    .ledger-heading {
-      font-size: 22px;
-      font-weight: 500;
-      color: var(--ink);
-      margin-bottom: 8px;
-      line-height: 1.3;
-    }
-    .ledger-sub { font-size: 14px; color: var(--body); }
-    .ledger-metrics {
+    .mandate-col + .mandate-col {
       border-left: 1px solid var(--line);
-      padding-left: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      padding-left: 24px;
     }
-    .metric-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      gap: 12px;
-    }
-    .metric-label { color: var(--muted); }
-    .metric-val { font-weight: 600; color: var(--ink); text-align: right; }
-    .metric-val.pink { color: var(--pink); }
     .quiet-link {
-      display: inline-block;
-      margin-top: 12px;
       font-size: 13px;
       color: var(--pink);
       font-weight: 600;
       text-decoration: none;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      font-family: inherit;
     }
     .quiet-link:hover { text-decoration: underline; }
 
-    /* Monthly Ledger + Journal Dispatch Box */
+    /* Monthly Dispatch Box */
     .digest-box {
       background: var(--bg-tint);
       border: 1px solid var(--pink-line);
@@ -502,10 +535,10 @@
       header { flex-direction: column; align-items: stretch; gap: 14px; margin-bottom: 36px; }
       .nav-bar { gap: 14px; }
       .nav-divider { display: none; }
-      .launcher-card { padding: 18px; }
+      .launcher-card { padding: 20px; }
       .store-select, .launch-btn { width: 100%; }
-      .ledger-strip { grid-template-columns: 1fr; padding: 20px; }
-      .ledger-metrics { border-left: none; border-top: 1px solid var(--line); padding-left: 0; padding-top: 16px; }
+      .mandate-strip { grid-template-columns: 1fr; padding: 20px; }
+      .mandate-col + .mandate-col { border-left: none; border-top: 1px solid var(--line); padding-left: 0; padding-top: 18px; }
       .digest-box { padding: 20px; }
       .digest-input { min-width: 0; flex: 1 1 180px; }
     }
@@ -527,28 +560,37 @@
   <div class="container">
     <header>
       <a href="/" class="brand-mark">
-        <span class="brand-title">PLETHORA <span>//</span> ZERO</span>
-        <span class="brand-sub">#theworldhasplenty &mdash; Everyday shopping that funds quiet relief</span>
+        <span class="brand-title">PLETHORA</span>
+        <span class="brand-sub">#theworldhasplenty</span>
       </a>
       <nav class="nav-bar" aria-label="Main navigation">
-        <button class="nav-link active" id="nav-shopTab" onclick="switchTab('shopTab', this)">Shop with ZERO</button>
+        <button class="nav-link active" id="nav-homeTab" onclick="switchTab('homeTab', this)">Overview</button>
+        <a class="nav-link" href="/about/">About</a>
         <button class="nav-link" id="nav-journalTab" onclick="switchTab('journalTab', this)">Journal</button>
         <button class="nav-link" id="nav-reliefTab" onclick="switchTab('reliefTab', this)">Request Relief</button>
-        <a class="nav-link" href="/transparency/">Transparency</a>
         <span class="nav-divider" aria-hidden="true"></span>
         <button class="nav-link" id="nav-contributeTab" onclick="switchTab('contributeTab', this)">Contribute</button>
       </nav>
     </header>
 
-    <!-- TAB 1: SHOP WITH ZERO -->
-    <section id="shopTab" class="tab-panel active">
+    <!-- TAB 1: PLETHORA OVERVIEW + ACTIVE INITIATIVE (ZERO) -->
+    <section id="homeTab" class="tab-panel active">
       <div class="hero">
-        <span class="eyebrow">0% Added Cost &middot; Opt-In Commission Routing</span>
+        <span class="eyebrow">PLETHORA // #theworldhasplenty</span>
         <h1 class="serif">The world has plenty.<br>Sometimes resources just need help moving around.</h1>
-        <p>Start your everyday online purchase below. Your store opens normally, your price never changes, and standard retail referral commissions are routed toward $250 household micro-grants.</p>
+        <p>PLETHORA is a Canadian for-profit social enterprise built to move existing abundance toward people who need breathing room—through everyday commerce, direct contributions, and private commercial support, without bureaucracy or proof of hardship.</p>
+        <a href="/about/" class="hero-link">Read our background, structure &amp; how relief moves &rarr;</a>
       </div>
 
-      <div class="launcher-card">
+      <!-- ACTIVE INITIATIVE 01: ZERO -->
+      <div class="launcher-card" id="zero-tool">
+        <div class="tool-header">
+          <span class="tool-kicker">Initiative 01 &middot; ZERO</span>
+          <span class="tool-badge">$0.00 Added Cost to Shoppers</span>
+        </div>
+        <h2 class="serif tool-title">Shop normally. Route the built-in retail commission into relief.</h2>
+        <p class="tool-desc">ZERO is PLETHORA's opt-in shopping doorway. Start your normal retail session below—your store opens as usual, your price stays identical, and standard referral commissions go directly into PLETHORA's relief pool.</p>
+
         <form onsubmit="handleSearchLaunch(event)">
           <div class="search-row">
             <input type="text" id="shopQuery" class="search-input" placeholder="Search an item—or leave blank to open the store directly...">
@@ -570,67 +612,57 @@
                 <option value="dell">Dell</option>
               </optgroup>
             </select>
-            <button type="submit" class="launch-btn">Launch with ZERO &rarr;</button>
+            <button type="submit" class="launch-btn">Open Store via ZERO &rarr;</button>
           </div>
         </form>
         <div class="launcher-note">
-          <span>Explicit opt-in only—ZERO never hijacks creator links, injects coupons, or tracks you across the web.</span>
+          <span>Explicit opt-in only—ZERO never overrides creator links, scrapes coupon codes, or tracks you across the web.</span>
           <a href="/disclosure/">Affiliate Disclosure &rarr;</a>
         </div>
       </div>
 
-      <div class="ledger-strip">
-        <div>
-          <div class="ledger-title">Governance &amp; Quarterly Allocation Ledger</div>
-          <h2 class="serif ledger-heading">Private enterprise speed, public quarterly accounting.</h2>
-          <p class="ledger-sub">PLETHORA operates as a Canadian for-profit social enterprise so micro-grants reach ordinary households directly without bureaucratic delays. Every quarter, settled commissions, operating overhead, and deployed relief are published openly.</p>
-          <a href="/transparency/" class="quiet-link">Why we are a social enterprise &amp; view Q4 2026 Ledger &rarr;</a>
+      <!-- HOW RELIEF MOVES -->
+      <div class="mandate-strip">
+        <div class="mandate-col">
+          <div class="mandate-kicker">Relief Pathway I</div>
+          <h3>$250 Monthly Household Micro-Grants</h3>
+          <p>Periodic $250 allocations sent to individuals and households navigating a tight month—with zero essays, bank statements, or verification hoops.</p>
+          <button class="quiet-link" onclick="switchTab('reliefTab', document.getElementById('nav-reliefTab'))">Enter the Quiet Relief Pool &rarr;</button>
         </div>
-        <div class="ledger-metrics">
-          <div class="metric-row">
-            <span class="metric-label">Standard Micro-Grant</span>
-            <span class="metric-val">$250.00 CAD / USD</span>
-          </div>
-          <div class="metric-row">
-            <span class="metric-label">Shopper Added Cost</span>
-            <span class="metric-val pink">$0.00</span>
-          </div>
-          <div class="metric-row">
-            <span class="metric-label">Inaugural Ledger</span>
-            <span class="metric-val">Q4 2026 (Pub. Jan 2027)</span>
-          </div>
-          <div class="metric-row">
-            <span class="metric-label">Hardship Proof Required</span>
-            <span class="metric-val">None</span>
-          </div>
+        <div class="mandate-col">
+          <div class="mandate-kicker">Relief Pathway II</div>
+          <h3>Direct Street-Level Cash Outreach</h3>
+          <p>A discretionary share of funds is drawn and handed out directly in person to unhoused individuals and people in immediate need—where IDs, bank accounts, and fixed addresses do not exist.</p>
+          <a href="/about/" class="quiet-link">Why we operate as a private enterprise &rarr;</a>
         </div>
       </div>
 
+      <!-- MONTHLY DISPATCH -->
       <div class="digest-box">
         <div class="digest-text">
-          <h3>Receive the Monthly Quiet Ledger &amp; Journal Dispatch</h3>
-          <p>One calm monthly email with real snapshots of how everyday shopping sessions turned into household relief, our most useful buying guides and restock notes from the Journal, and quiet updates—zero spam or guilt.</p>
+          <h3>Receive the Monthly PLETHORA Dispatch</h3>
+          <p>One calm monthly note showing how everyday shopping sessions and backing translate into real relief, alongside practical buying guides and household notes from the PLETHORA Journal.</p>
         </div>
         <form class="digest-form" onsubmit="saveLedgerEmail(event)">
           <input type="email" id="ledgerEmail" class="digest-input" required placeholder="Enter your email address...">
-          <button type="submit" class="digest-btn" id="ledgerBtn">Join the Dispatch</button>
+          <button type="submit" class="digest-btn" id="ledgerBtn">Join Dispatch</button>
         </form>
       </div>
     </section>
 
-    <!-- TAB 2: JOURNAL -->
+    <!-- TAB 2: THE PLETHORA JOURNAL -->
     <section id="journalTab" class="tab-panel">
       <div class="hero">
-        <span class="eyebrow">The ZERO Journal</span>
-        <h1 class="serif">Practical Buying Guides &amp; Household Notes.</h1>
-        <p>Straightforward comparisons of everyday essentials, restock math, and refurbished gear—helping households stretch budgets while routing standard retail commissions into micro-grants.</p>
+        <span class="eyebrow">The PLETHORA Journal</span>
+        <h1 class="serif">Practical Guides, Restock Math &amp; Initiative Notes.</h1>
+        <p>Grounded comparisons of everyday essentials, refurbished gear, and household budgeting—written to stretch real budgets while funding community relief through PLETHORA initiatives.</p>
       </div>
       <div id="journalGrid" class="grid-2">
         <div class="info-card">
           <div>
-            <div class="article-meta">Editorial Note</div>
+            <div class="article-meta">Featured Note</div>
             <h3>The Zero-Cost AmazonSmile Alternative in 2026</h3>
-            <p>When AmazonSmile closed in 2023, shoppers lost a frictionless way to redirect retail spend into community relief. ZERO restores that exact habit without changing how or where you shop.</p>
+            <p>When AmazonSmile closed in 2023, shoppers lost a frictionless way to redirect retail spend into community relief. PLETHORA's ZERO mechanism restores that habit at $0.00 extra cost.</p>
           </div>
           <a href="/articles/" class="launch-btn">Open Full Journal Archive &rarr;</a>
         </div>
@@ -642,13 +674,13 @@
       <div class="hero">
         <span class="eyebrow">Quiet &middot; Simple &middot; Dignified</span>
         <h1 class="serif">We do not rank need. We do not require proof.</h1>
-        <p>PLETHORA was built on a straightforward premise: people having a tight month should not have to perform their hardship just to receive a little breathing room.</p>
+        <p>PLETHORA (#theworldhasplenty) was built on a straightforward premise: people having a tight month should not have to perform their hardship just to receive a little breathing room.</p>
       </div>
 
       <div class="narrow-wrap">
         <div class="info-card" style="border-top:3px solid var(--pink);">
           <h3>Experiencing a Tight Month? Request Quiet Relief</h3>
-          <p>No emotional essays, no bank statements, and no verification hoops. Enter your details once below to join the automated monthly $250 micro-grant draw pool. Duplicate entries are automatically merged.</p>
+          <p>No emotional essays, no bank statements, and no verification hoops. Enter your details once below to join the periodic $250 micro-grant draw pool. Duplicate entries are automatically merged.</p>
           <form class="form-stack" onsubmit="submitReliefApplication(event)">
             <input type="text" id="appName" class="form-input" required placeholder="Full Name">
             <input type="email" id="appEmail" class="form-input" required placeholder="Email Address (for micro-grant claim link)">
@@ -664,13 +696,13 @@
     <section id="contributeTab" class="tab-panel">
       <div class="hero">
         <span class="eyebrow">Optional Direct Support</span>
-        <h1 class="serif">Shopping covers the pool. Direct backing speeds it up.</h1>
-        <p>You never need to donate to participate—starting normal purchases through ZERO is enough. If you prefer to top up the monthly micro-grant pool directly, the options are below. Because PLETHORA is a private social enterprise rather than a registered charity, direct contributions are not tax-deductible.</p>
+        <h1 class="serif">Everyday commerce fuels the pool. Direct backing speeds it up.</h1>
+        <p>You never need to donate to participate—starting normal purchases through ZERO is enough. If you prefer to back PLETHORA's micro-grant pool and in-person street outreach directly, the options are below. Because PLETHORA is a Canadian for-profit social enterprise rather than a registered charity, contributions are not tax-deductible.</p>
       </div>
 
       <div class="narrow-wrap">
         <div class="info-card" style="border-top:3px solid var(--pink);">
-          <h3>Direct Relief Pool Contributions</h3>
+          <h3>Direct Relief Contributions</h3>
           <p>Select a quiet monthly supporter tier or make a one-time contribution of any amount:</p>
 
           <div class="tier-stack">
@@ -700,12 +732,12 @@
 
     <footer>
       <div>
-        <div>&copy; 2026 PLETHORA // ZERO (#theworldhasplenty). Supported by ZERO and private commercial partners.</div>
+        <div>&copy; 2026 PLETHORA (#theworldhasplenty). Supported by ZERO, direct contributions, and private commercial partners.</div>
         <div style="margin-top:4px;">Contact: <a href="mailto:connect@theworldhasplenty.org" style="color:var(--pink);text-decoration:none;">connect@theworldhasplenty.org</a></div>
       </div>
       <div class="footer-links">
-        <a href="/articles/">Journal Archive</a>
-        <a href="/transparency/">Transparency &amp; Ledger</a>
+        <a href="/about/">About</a>
+        <a href="/articles/">Journal</a>
         <a href="/disclosure/">Affiliate Disclosure</a>
         <a href="/privacy/">Privacy</a>
         <a href="/terms/">Terms</a>
@@ -718,7 +750,7 @@
     <div class="modal-card">
       <span class="eyebrow">ZERO Commission Routing Active</span>
       <h2 class="serif" id="redirectStoreTitle" style="font-size:26px;margin-bottom:8px;color:var(--pink);">Opening Store...</h2>
-      <p style="font-size:14px;color:var(--body);">Your session is routed. Standard retail referral commissions from this checkout help fund $250 household micro-grants at <strong>$0.00 cost to you</strong>.</p>
+      <p style="font-size:14px;color:var(--body);">Your session is routed through ZERO. Standard retail referral commissions from this checkout help fund PLETHORA's relief initiatives at <strong>$0.00 cost to you</strong>.</p>
       <div class="progress-track"><div class="progress-bar" id="redirectBar"></div></div>
       <p style="font-size:12px;color:var(--muted);">If your app or tab did not open automatically, <a href="#" id="manualRedirectLink" target="_blank" rel="noopener sponsored" style="color:var(--pink);font-weight:600;">click here to continue</a>.</p>
       <button class="close-chip" style="margin-top:14px;" onclick="closeModal('redirectModal')">Close Window</button>
@@ -731,8 +763,8 @@
       <span class="eyebrow">Home Screen Shortcut</span>
       <h2 class="serif" style="font-size:25px;margin-bottom:12px;color:var(--pink);">Keep ZERO Beside Your Shopping Apps</h2>
       <p style="font-size:14px;color:var(--body);text-align:left;margin-bottom:16px;">
-        Pinning ZERO does not run in the background or monitor your browsing. It simply places the pink <strong>Z</strong> shortcut beside your shopping apps so opening stores through ZERO takes one tap.<br><br>
-        <strong>iPhone (Safari):</strong> Tap the <strong>Share</strong> icon at the bottom of your screen, then select <strong>"Add to Home Screen"</strong>.<br><br>
+        Pinning this shortcut does not run in the background or monitor your browsing. It simply places the pink <strong>P</strong> icon beside your shopping apps so opening stores through ZERO takes one tap.<br><br>
+        <strong>iPhone (Safari):</strong> Tap the <strong>Share</strong> icon at the bottom of your browser, then select <strong>"Add to Home Screen"</strong>.<br><br>
         <strong>Android (Chrome):</strong> Tap the <strong>Menu (&vellip;)</strong> in the top right, then select <strong>"Add to Home screen"</strong>.
       </p>
       <button class="launch-btn" onclick="closeModal('pwaModal')">Done</button>
@@ -773,6 +805,17 @@
         strip.style.display = 'none';
         try { localStorage.setItem('plethora_install_dismissed', '1'); } catch (e) {}
       });
+    })();
+
+    // If visitor lands via /ZERO or /zero redirect, focus straight on the ZERO tool
+    (function checkZeroRoute() {
+      const p = window.location.pathname.toLowerCase();
+      if (p === '/zero' || p === '/zero/') {
+        const card = document.getElementById('zero-tool');
+        if (card) {
+          setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'center' }), 120);
+        }
+      }
     })();
 
     function dismissInstallStrip() {
@@ -864,7 +907,7 @@
       fetch(url, { mode: 'no-cors' });
     }
 
-    // Dynamically load latest published Journal articles
+    // Dynamically load latest published PLETHORA Journal articles
     fetch('/articles/articles.json')
       .then(r => r.ok ? r.json() : [])
       .then(articles => {
@@ -884,8 +927,8 @@
           <div class="info-card" style="background:var(--bg-tint);border-color:var(--pink-line);">
             <div>
               <div class="article-meta">Complete Library (${articles.length} Guides)</div>
-              <h3>Browse the Full Journal Archive</h3>
-              <p>Every household buying guide, cost-per-use comparison, and everyday restock checklist published on PLETHORA // ZERO.</p>
+              <h3>Browse the Full PLETHORA Journal</h3>
+              <p>Every household buying guide, cost-per-use comparison, and initiative note published by PLETHORA.</p>
             </div>
             <a href="/articles/" class="launch-btn">View All ${articles.length} Articles &rarr;</a>
           </div>
