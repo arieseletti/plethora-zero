@@ -1,0 +1,13 @@
+{
+  "name": "plethora-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "seo": "node scripts/plethora-engine.mjs",
+    "social:render": "node scripts/plethora-social.mjs --render-only",
+    "social:publish": "node scripts/plethora-social.mjs --publish-latest"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2"
+  }
+}
