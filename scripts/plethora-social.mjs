@@ -1,13 +1,14 @@
 /**
  * PLETHORA (#theworldhasplenty) — Daily & Batch Minimalist Graphic + Caption Generator
- * Renders 1080x1350 pure-white / deep-pink graphics with PLETHORA anchored at the bottom,
- * generates unique quiet captions, updates /social/ archive with Copy/Download buttons,
- * and writes /social/latest.json for Make.com once unpaused.
+ * Renders 1080x1350 pure-white / deep-pink JPEG graphics with PLETHORA anchored at the bottom,
+ * generates unique quiet captions, updates /social/ archive, writes /social/latest.json for Make.com,
+ * and builds /social/metricool.csv for 1-click bulk scheduling.
  */
 
 import fs from 'fs';
 import path from 'path';
 import { Resvg } from '@resvg/resvg-js';
+import sharp from 'sharp';
 
 const SITE_URL = 'https://theworldhasplenty.org';
 const ROOT_DIR = process.cwd();
@@ -16,10 +17,11 @@ const POSTS_DIR = path.join(SOCIAL_DIR, 'posts');
 const MANIFEST_PATH = path.join(SOCIAL_DIR, 'posts.json');
 const LATEST_JSON_PATH = path.join(SOCIAL_DIR, 'latest.json');
 const LATEST_TXT_PATH = path.join(SOCIAL_DIR, 'latest-caption.txt');
+const CSV_PATH = path.join(SOCIAL_DIR, 'metricool.csv');
 const FONT_CACHE_DIR = path.join(ROOT_DIR, '.cache', 'fonts');
 
 const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
-const BATCH_COUNT = Math.min(20, Math.max(1, parseInt(process.env.POST_COUNT || '1', 10) || 1));
+const BATCH_COUNT = Math.min(60, Math.max(1, parseInt(process.env.POST_COUNT || '1', 10) || 1));
 
 const PILLARS = [
   'Abundance and distribution: The world already has plenty. Sometimes resources just need help moving around.',
@@ -44,6 +46,11 @@ function escapeXml(str = '') {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&apos;');
+}
+
+function escapeCsv(val = '') {
+  const s = String(val).replace(/"/g, '""');
+  return `"${s}"`;
 }
 
 function stripExclamations(str = '') {
@@ -121,7 +128,7 @@ async function generatePostCopy(recentQuotes = [], pillarIndex = 0) {
   }
 
   const pillar = PILLARS[pillarIndex % PILLARS.length];
-  const avoidList = recentQuotes.slice(0, 45).join(' | ') || 'none yet';
+  const avoidList = recentQuotes.slice(0, 50).join(' | ') || 'none yet';
 
   const res = await fetch('https://api.openai.com/v1/chat/completions', {
     method: 'POST',
@@ -154,7 +161,7 @@ Do NOT repeat or closely paraphrase any of these recent lines: ${avoidList}
 Requirements:
 1. "quote": 1 to 3 short, quiet sentences (12 to 30 words total). Centered on a pure white graphic with only PLETHORA at the bottom—must stand alone cleanly without hashtags, URLs, or calls to action. Zero exclamation marks.
 2. "subline": Optional 1-sentence concrete reflection (0 to 15 words) or empty string "". Avoid soft clichés like "gentle reminder". Zero exclamation marks.
-3. "caption": A unique, calm 2-to-4 sentence Instagram caption expanding thoughtfully on the quote, mentioning theworldhasplenty.org quietly without sales pressure, followed by a blank line and 3-4 minimal hashtags (#theworldhasplenty #plethora #quietgenerosity). Zero exclamation marks.
+3. "caption": A unique, calm 2-to-3 sentence Instagram caption expanding thoughtfully on the quote (keep under 280 characters before hashtags for strong feed readability), mentioning theworldhasplenty.org quietly, followed by a blank line and 3-4 minimal hashtags (#theworldhasplenty #plethora #quietgenerosity). Zero exclamation marks.
 
 Return JSON:
 {
@@ -232,6 +239,34 @@ function buildMinimalistSvg(post) {
 </svg>`;
 }
 
+function buildBulkCsv(posts, perDay = 3) {
+  const slots = ['09:00:00', '14:00:00', '19:00:00'];
+  const header = ['Text', 'Date', 'Time', 'Instagram', 'Instagram Post Type', 'Picture Url 1'].join(',');
+
+  // Start scheduling tomorrow so every timestamp is cleanly in the future
+  const baseDate = new Date();
+  baseDate.setUTCDate(baseDate.getUTCDate() + 1);
+
+  const rows = posts.slice(0, 50).map((p, index) => {
+    const dayOffset = Math.floor(index / perDay);
+    const slotTime = slots[index % perDay];
+    const d = new Date(baseDate);
+    d.setUTCDate(baseDate.getUTCDate() + dayOffset);
+    const dateStr = d.toISOString().split('T')[0];
+
+    return [
+      escapeCsv(p.caption),
+      dateStr,
+      slotTime,
+      'TRUE',
+      'POST',
+      escapeCsv(p.imageUrl)
+    ].join(',');
+  });
+
+  fs.writeFileSync(CSV_PATH, '\uFEFF' + [header, ...rows].join('\n'));
+}
+
 function renderArchivePage(posts) {
   const cards = posts
     .map(
@@ -243,7 +278,7 @@ function renderArchivePage(posts) {
           <p id="cap-${idx}">${escapeHtml(p.caption)}</p>
         </div>
         <div class="actions">
-          <a class="btn" href="${p.imagePath}" download>Download PNG</a>
+          <a class="btn" href="${p.imagePath}" download>Download JPG</a>
           <button type="button" class="btn outline" onclick="copyCap(${idx}, this)">Copy Caption</button>
         </div>
       </article>`
@@ -263,8 +298,9 @@ function renderArchivePage(posts) {
     .wrap { max-width: 980px; margin: 0 auto; }
     .top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 18px; border-bottom: 1px solid #e5e7eb; margin-bottom: 28px; flex-wrap: wrap; gap: 12px; }
     .top a { color: #c106d5; text-decoration: none; font-weight: 600; letter-spacing: 0.16em; }
-    h1 { color: #c106d5; font-size: 26px; font-weight: 500; margin-bottom: 6px; }
-    .sub { color: #6b7280; font-size: 14px; margin-bottom: 28px; }
+    h1 { color: #c106d5; font-size: 26px; font-weight: 500; margin-bottom: 8px; }
+    .sub { color: #6b7280; font-size: 14px; margin-bottom: 16px; }
+    .csv-bar { display: inline-block; margin-bottom: 28px; padding: 10px 16px; background: #FDF4FF; border: 1px solid #f0ccf5; border-radius: 9px; font-size: 13.5px; font-weight: 600; color: #c106d5; text-decoration: none; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
     .card { border: 1px solid #f0ccf5; border-radius: 12px; padding: 14px; background: #FFFFFF; display: flex; flex-direction: column; justify-content: space-between; }
     .card img { width: 100%; border-radius: 8px; border: 1px solid #f3e8f5; display: block; margin-bottom: 12px; background: #fff; }
@@ -282,7 +318,8 @@ function renderArchivePage(posts) {
       <a href="/studio/" style="letter-spacing:0;font-size:13.5px;">Open Content Studio &rarr;</a>
     </div>
     <h1>PLETHORA Social Queue</h1>
-    <p class="sub">${posts.length} ready-to-post graphics &middot; Download PNGs &amp; copy captions for Meta Business Suite, or point Make.com at <code>/social/latest.json</code>.</p>
+    <p class="sub">${posts.length} Instagram-ready JPEGs &middot; Live JSON endpoint: <code>/social/latest.json</code></p>
+    <a class="csv-bar" href="/social/metricool.csv" download="plethora-schedule.csv">Download Bulk Import CSV (3 Posts/Day) &darr;</a>
     <div class="grid">${cards}</div>
   </div>
   <script>
@@ -314,7 +351,7 @@ async function run() {
   const fontFiles = await ensureFonts();
   const today = new Date().toISOString().split('T')[0];
 
-  console.log(`🎨 Generating ${BATCH_COUNT} pink-on-white post(s)...`);
+  console.log(`🎨 Generating ${BATCH_COUNT} pink-on-white JPEG post(s)...`);
 
   for (let i = 0; i < BATCH_COUNT; i++) {
     const copy = await generatePostCopy(
@@ -322,7 +359,7 @@ async function run() {
       posts.length + i
     );
     const slug = `${today}-${slugify(copy.quote || 'plethora')}-${Date.now().toString().slice(-4)}-${i + 1}`;
-    const fileName = `${slug}.png`;
+    const fileName = `${slug}.jpg`;
     const filePath = path.join(POSTS_DIR, fileName);
 
     const svg = buildMinimalistSvg(copy);
@@ -335,7 +372,12 @@ async function run() {
       }
     });
     const pngBuffer = resvg.render().asPng();
-    fs.writeFileSync(filePath, pngBuffer);
+    const jpgBuffer = await sharp(pngBuffer)
+      .flatten({ background: '#FFFFFF' })
+      .jpeg({ quality: 92, mozjpeg: true })
+      .toBuffer();
+
+    fs.writeFileSync(filePath, jpgBuffer);
 
     const record = {
       id: slug,
@@ -355,8 +397,9 @@ async function run() {
   fs.writeFileSync(MANIFEST_PATH, JSON.stringify(posts, null, 2));
   fs.writeFileSync(LATEST_JSON_PATH, JSON.stringify(posts[0], null, 2));
   fs.writeFileSync(LATEST_TXT_PATH, posts[0].caption);
+  buildBulkCsv(posts, 3);
   renderArchivePage(posts);
-  console.log(`✨ Done. Total cards in /social/: ${posts.length}`);
+  console.log(`✨ Done. Total cards in /social/: ${posts.length} (CSV ready at /social/metricool.csv)`);
 }
 
 run().catch(err => {
