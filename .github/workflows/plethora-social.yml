@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '30 15 * * *' # Every day at 10:30 AM EST (15:30 UTC)
   workflow_dispatch:
+    inputs:
+      count:
+        description: 'Number of posts to generate (e.g. 14 for two weeks)'
+        required: false
+        default: '1'
 
 permissions:
   contents: write
@@ -23,9 +28,10 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
-      - name: Generate Pink-on-White Graphic & Copy
+      - name: Generate Pink-on-White Graphics & Captions
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          POST_COUNT: ${{ github.event.inputs.count || '1' }}
         run: node scripts/plethora-social.mjs
 
       - name: Commit & Push to Cloudflare Pages
@@ -33,5 +39,5 @@ jobs:
           git config user.name "PLETHORA Bot"
           git config user.email "connect@theworldhasplenty.org"
           git add social/
-          git diff --staged --quiet || git commit -m "Daily pink-on-white social card"
+          git diff --staged --quiet || git commit -m "Publish pink-on-white social cards"
           git push
