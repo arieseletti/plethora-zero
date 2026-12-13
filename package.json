@@ -4,10 +4,10 @@
   "type": "module",
   "scripts": {
     "seo": "node scripts/plethora-engine.mjs",
-    "social:render": "node scripts/plethora-social.mjs --render-only",
-    "social:publish": "node scripts/plethora-social.mjs --publish-latest"
+    "social": "node scripts/plethora-social.mjs"
   },
   "dependencies": {
-    "@resvg/resvg-js": "^2.6.2"
+    "@resvg/resvg-js": "^2.6.2",
+    "sharp": "^0.33.5"
   }
 }
