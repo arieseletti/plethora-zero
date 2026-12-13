@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>PLETHORA // Content Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --subtle: #FAF8FB;
+      --tint: #FDF4FF;
+      --pink: #c106d5;
+      --pink-dark: #9604a6;
+      --pink-line: #f0ccf5;
+      --ink: #111827;
+      --body: #374151;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, sans-serif;
+      line-height: 1.6;
+      padding: 28px 20px 80px;
+    }
+    .wrap { max-width: 1000px; margin: 0 auto; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand { font-weight: 600; letter-spacing: 0.2em; color: var(--pink); text-decoration: none; font-size: 16px; }
+    .nav-links { display: flex; gap: 18px; }
+    .nav-links a { font-size: 13.5px; font-weight: 600; color: var(--pink); text-decoration: none; }
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1fr 390px;
+      gap: 32px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--subtle);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    h1 { font-family: 'Newsreader', Georgia, serif; font-size: 30px; font-weight: 500; color: var(--pink); margin-bottom: 6px; }
+    .sub { font-size: 13.5px; color: var(--muted); margin-bottom: 18px; }
+    label { display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--pink); margin: 14px 0 6px; }
+    input, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #d1d5db;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 14px;
+      background: #ffffff;
+      color: var(--ink);
+    }
+    input:focus, textarea:focus { outline: none; border-color: var(--pink); }
+    textarea { min-height: 92px; resize: vertical; }
+    .presets { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .chip {
+      background: #fff;
+      border: 1px solid var(--pink-line);
+      color: var(--pink);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip:hover { background: var(--tint); border-color: var(--pink); }
+    .btn-row { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+    .btn {
+      flex: 1 1 160px;
+      padding: 13px 18px;
+      background: var(--pink);
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--pink-dark); }
+    .btn.outline { background: #fff; color: var(--pink); border: 1px solid var(--pink); }
+    .preview-box {
+      background: var(--tint);
+      border: 1px solid var(--pink-line);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+    }
+    canvas {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--pink-line);
+      background: #FFFFFF;
+      display: block;
+    }
+    .dims { font-size: 11.5px; color: var(--muted); margin-top: 10px; }
+    @media (max-width: 820px) {
+      .studio-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a href="/" class="brand">PLETHORA</a>
+      <div class="nav-links">
+        <a href="/social/">Automated Feed Archive</a>
+        <a href="/">Overview &rarr;</a>
+      </div>
+    </header>
+
+    <div class="studio-grid">
+      <div class="panel">
+        <h1>PLETHORA Content Studio</h1>
+        <p class="sub">Pure white canvas, deep pink-purple typography, wide spacing, and PLETHORA anchored at the bottom.</p>
+
+        <div class="presets">
+          <button type="button" class="chip" onclick="loadPreset(0)">Abundance</button>
+          <button type="button" class="chip" onclick="loadPreset(1)">ZERO Mechanism</button>
+          <button type="button" class="chip" onclick="loadPreset(2)">Dignity</button>
+        </div>
+
+        <label for="quoteInput">Main Quote / Lines</label>
+        <textarea id="quoteInput" oninput="drawCard()">We believe the world has plenty.
+Sometimes resources just need help moving around.</textarea>
+
+        <label for="subInput">Optional Quiet Reflection (Leave blank for single-block layout)</label>
+        <input type="text" id="subInput" value="" placeholder="Optional short second line..." oninput="drawCard()">
+
+        <label for="captionInput">Instagram Caption</label>
+        <textarea id="captionInput">We believe the world has plenty. Sometimes resources just need help moving around.
+
+PLETHORA embeds quiet support into everyday life—redirecting standard retail commissions through ZERO at no extra cost to shoppers. More at theworldhasplenty.org.
+
+#theworldhasplenty #plethora #quietgenerosity</textarea>
+
+        <div class="btn-row">
+          <button type="button" class="btn" onclick="downloadPng()">Download 1080&times;1350 PNG</button>
+          <button type="button" class="btn outline" id="copyCapBtn" onclick="copyCaption()">Copy Caption</button>
+        </div>
+      </div>
+
+      <div class="preview-box">
+        <canvas id="cardCanvas" width="1080" height="1350"></canvas>
+        <div class="dims">1080 &times; 1350 px &middot; Pure White #FFFFFF &middot; Brand Pink #c106d5</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PRESETS = [
+      {
+        quote: 'We believe the world has plenty.\nSometimes resources just need help moving around.',
+        sub: '',
+        caption: 'We believe the world has plenty. Sometimes resources just need help moving around.\n\nPLETHORA embeds quiet support into everyday life—redirecting standard retail commissions through ZERO at no extra cost to shoppers. More at theworldhasplenty.org.\n\n#theworldhasplenty #plethora #quietgenerosity'
+      },
+      {
+        quote: 'It costs nothing.\nIt changes nothing about how people shop.\nIt quietly creates relief.',
+        sub: 'ZERO redirects standard retail commissions toward households having a tight month.',
+        caption: 'It costs nothing. It changes nothing about how people shop. It quietly creates relief.\n\nWhen an online order begins through ZERO at theworldhasplenty.org, the retailer’s standard referral commission is directed toward $250 household micro-grants and direct street outreach.\n\n#theworldhasplenty #plethora #zerocostgiving'
+      },
+      {
+        quote: 'Relief is offered with dignity, privacy, and calm intention.',
+        sub: 'No fundraising campaigns. No emotional appeals. No proof of hardship.',
+        caption: 'Relief is offered with dignity, privacy, and calm intention.\n\nPeople navigating a tight month should not have to perform their suffering just to receive breathing room. Learn how PLETHORA operates at theworldhasplenty.org.\n\n#theworldhasplenty #plethora #dignity'
+      }
+    ];
+
+    function loadPreset(idx) {
+      const p = PRESETS[idx];
+      document.getElementById('quoteInput').value = p.quote;
+      document.getElementById('subInput').value = p.sub;
+      document.getElementById('captionInput').value = p.caption;
+      drawCard();
+    }
+
+    function wrapCanvasText(ctx, text, maxWidth) {
+      const paragraphs = text.trim().split(/\n+/);
+      const allLines = [];
+      for (const para of paragraphs) {
+        const words = para.trim().split(/\s+/).filter(Boolean);
+        let line = '';
+        for (const word of words) {
+          const test = line ? line + ' ' + word : word;
+          if (ctx.measureText(test).width > maxWidth && line) {
+            allLines.push(line);
+            line = word;
+          } else {
+            line = test;
+          }
+        }
+        if (line) allLines.push(line);
+      }
+      return allLines;
+    }
+
+    function drawCard() {
+      const canvas = document.getElementById('cardCanvas');
+      const ctx = canvas.getContext('2d');
+      const W = 1080, H = 1350;
+      const pink = '#c106d5';
+
+      const quote = document.getElementById('quoteInput').value || '';
+      const sub = document.getElementById('subInput').value || '';
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, W, H);
+
+      const maxW = 820;
+      ctx.font = '500 56px Newsreader, Georgia, serif';
+      const qLines = wrapCanvasText(ctx, quote, maxW);
+      const qSize = qLines.length <= 3 ? 58 : 50;
+      const qLH = qLines.length <= 3 ? 78 : 68;
+      ctx.font = `500 ${qSize}px Newsreader, Georgia, serif`;
+
+      const sSize = 29;
+      const sLH = 44;
+      ctx.font = `400 ${sSize}px Inter, sans-serif`;
+      const sLines = sub.trim() ? wrapCanvasText(ctx, sub, 760) : [];
+
+      const totalH = qLines.length * qLH + (sLines.length ? 64 + sLines.length * sLH : 0);
+      let y = Math.max(300, Math.round((H - 180 - totalH) / 2) + 40);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = pink;
+      ctx.font = `500 ${qSize}px Newsreader, Georgia, serif`;
+      for (const line of qLines) {
+        ctx.fillText(line, 540, y);
+        y += qLH;
+      }
+
+      if (sLines.length) {
+        y += 18;
+        ctx.strokeStyle = pink;
+        ctx.globalAlpha = 0.35;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(495, y);
+        ctx.lineTo(585, y);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+        y += 46;
+
+        ctx.globalAlpha = 0.82;
+        ctx.font = `400 ${sSize}px Inter, sans-serif`;
+        for (const line of sLines) {
+          ctx.fillText(line, 540, y);
+          y += sLH;
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      // Bottom PLETHORA Anchor
+      ctx.fillStyle = pink;
+      ctx.font = '600 23px Inter, sans-serif';
+      ctx.fillText('P L E T H O R A', 540, 1205);
+
+      ctx.globalAlpha = 0.62;
+      ctx.font = '400 18px Inter, sans-serif';
+      ctx.fillText('#theworldhasplenty', 540, 1244);
+      ctx.globalAlpha = 1;
+    }
+
+    function downloadPng() {
+      const canvas = document.getElementById('cardCanvas');
+      const link = document.createElement('a');
+      link.download = 'plethora-' + Date.now() + '.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    function copyCaption() {
+      const text = document.getElementById('captionInput').value;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('copyCapBtn');
+        btn.textContent = 'Copied';
+        setTimeout(() => { btn.textContent = 'Copy Caption'; }, 1800);
+      });
+    }
+
+    document.fonts.ready.then(drawCard);
+    window.addEventListener('load', drawCard);
+  </script>
+</body>
+</html>
