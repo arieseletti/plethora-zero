@@ -1,0 +1,37 @@
+name: PLETHORA Daily Pink-on-White Renderer
+
+on:
+  schedule:
+    - cron: '30 15 * * *' # Every day at 10:30 AM EST (15:30 UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render-daily-card:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Generate Pink-on-White Graphic & Copy
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: node scripts/plethora-social.mjs
+
+      - name: Commit & Push to Cloudflare Pages
+        run: |
+          git config user.name "PLETHORA Bot"
+          git config user.email "connect@theworldhasplenty.org"
+          git add social/
+          git diff --staged --quiet || git commit -m "Daily pink-on-white social card"
+          git push
