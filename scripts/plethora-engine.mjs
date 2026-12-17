@@ -1,7 +1,7 @@
 /**
  * PLETHORA (#theworldhasplenty) — Daily SEO, GEO & Institutional Site Engine
  * 1. Publishes / updates standalone institutional & legal pages (/about, /disclosure, /privacy, /terms).
- * 2. Scrubs existing articles in /articles/ (fixes broken CSS reset, stale 2024/2025 years, footers).
+ * 2. Scrubs existing articles in /articles/ (fixes broken CSS reset, stale years, footers, protects Amazon/eBay/AliExpress links, adds Skimlinks).
  * 3. Generates current-year GEO/SEO guides under The PLETHORA Journal linking to direct partners + major retailers.
  * 4. Rebuilds /articles/index.html, sitemap.xml, robots.txt, and pings IndexNow.
  */
@@ -17,8 +17,10 @@ const EBAY_LINK = 'https://ebay.us/Gy9KfL';
 const ALI_LINK = 'https://s.click.aliexpress.com/e/_c4Ptg7xH';
 const INDEXNOW_KEY = 'f4b8c9d2e7a143c69b2d8e5f1a3c7b90';
 
-// Paste your single Skimlinks or Sovrn Commerce <script> tag here once approved:
-const AGGREGATOR_SCRIPT = '';
+const SKIMLINKS_ID = '314777X1803613.skimlinks.js';
+const AGGREGATOR_SCRIPT = `<script type="text/javascript" src="https://s.skimresources.com/js/${SKIMLINKS_ID}"></script>`;
+
+const DIRECT_MERCHANT_REGEX = /^https?:\/\/(?:[a-z0-9-]+\.)*(?:amazon\.(?:com|ca|co\.uk)|amzn\.to|ebay\.(?:com|ca|co\.uk|us)|aliexpress\.com)(?:[/:?#]|$)/i;
 
 const NOW = new Date();
 const CURRENT_YEAR = NOW.getFullYear();
@@ -116,6 +118,37 @@ function fixStaleYears(text = '') {
     .replace(/\b(2024|2025)\s+(Guide|Checklist|Edition|Update|Alternatives|Comparison|Review|Picks)\b/gi, `${CURRENT_YEAR} $2`);
 }
 
+function protectDirectAffiliateLinks(html = '') {
+  return String(html).replace(/<a\b([^>]*?)href=(["'])(.*?)\2([^>]*)>/gi, (full, before, quote, url, after) => {
+    if (!DIRECT_MERCHANT_REGEX.test(url.trim())) return full;
+    let attrs = `${before}href=${quote}${url}${quote}${after}`;
+
+    if (/class=(["'])(.*?)\1/i.test(attrs)) {
+      attrs = attrs.replace(/class=(["'])(.*?)\1/i, (m, q, cls) => {
+        if (/\bnoskim\b/i.test(cls)) return m;
+        return `class=${q}${cls.trim()} noskim${q}`;
+      });
+    } else {
+      attrs = ` class="noskim"` + attrs;
+    }
+
+    if (!/data-skimlinks-ignore=/i.test(attrs)) {
+      attrs += ` data-skimlinks-ignore="true"`;
+    }
+
+    if (/rel=(["'])(.*?)\1/i.test(attrs)) {
+      attrs = attrs.replace(/rel=(["'])(.*?)\1/i, (m, q, relVal) => {
+        if (/\bnoskim\b/i.test(relVal)) return m;
+        return `rel=${q}${relVal.trim()} noskim${q}`;
+      });
+    } else {
+      attrs += ` rel="noopener sponsored noskim"`;
+    }
+
+    return `<a${attrs}>`;
+  });
+}
+
 function writePage(relDir, html) {
   const dir = path.join(ROOT_DIR, relDir);
   if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
@@ -160,7 +193,6 @@ function renderInstitutionalShell({ title, description, canonical, eyebrow, head
     footer a { color:var(--muted); text-decoration:none; }
     footer a:hover { color:var(--pink); }
   </style>
-  ${AGGREGATOR_SCRIPT}
 </head>
 <body>
   <div class="wrap">
@@ -187,12 +219,12 @@ function renderInstitutionalShell({ title, description, canonical, eyebrow, head
       </span>
     </footer>
   </div>
+  ${AGGREGATOR_SCRIPT}
 </body>
 </html>`;
 }
 
 function ensureInstitutionalPages() {
-  // 1. /about/ — Standalone About PLETHORA Page
   writePage('about', renderInstitutionalShell({
     title: 'About PLETHORA — Background, Premise & Structure',
     description: 'Who we are, why PLETHORA operates under #theworldhasplenty, how ZERO and direct support fund relief, and why we are structured as a Canadian for-profit social enterprise.',
@@ -206,7 +238,7 @@ function ensureInstitutionalPages() {
       <h2>How Relief Moves: Two Direct Channels</h2>
       <p>PLETHORA deploys resources across two distinct pathways so help reaches people regardless of their documentation, banking status, or paperwork:</p>
       <ul>
-        <li><strong>$250 Monthly Household Micro-Grants:</strong> Periodic, unconditional $250 allocations distributed to individuals and households navigating a tight month. Applicants enter once with basic contact details—never bank statements, medical records, or personal essays proving hardship.</li>
+        <li><strong>$250 Monthly Household Micro-Grants:</strong> Periodic, unconditional $250 allocations distributed through randomized selection to individuals and households navigating a tight month. Applicants enter once with basic contact details—never bank statements, medical records, or personal essays proving hardship.</li>
         <li><strong>Direct In-Person Cash Outreach:</strong> A discretionary percentage of funds is drawn and handed out directly in cash, in person, to unhoused individuals and people in immediate need. Many people living on the street carry no government ID, hold no bank account, and go only by a first name or nickname—so PLETHORA prioritizes immediate human relief over administrative tracking.</li>
       </ul>
 
@@ -234,7 +266,6 @@ function ensureInstitutionalPages() {
     `
   }));
 
-  // 2. /disclosure/
   writePage('disclosure', renderInstitutionalShell({
     title: 'Affiliate & Commission Disclosure',
     description: 'How PLETHORA earns standard retail referral commissions through ZERO and the PLETHORA Journal at zero extra cost to shoppers.',
@@ -257,7 +288,6 @@ function ensureInstitutionalPages() {
     `
   }));
 
-  // 3. /privacy/
   writePage('privacy', renderInstitutionalShell({
     title: 'Privacy Policy',
     description: 'How PLETHORA handles email signups, relief pool entries, and outbound shopping sessions.',
@@ -286,7 +316,6 @@ function ensureInstitutionalPages() {
     `
   }));
 
-  // 4. /terms/
   writePage('terms', renderInstitutionalShell({
     title: 'Terms of Use',
     description: 'Terms governing use of PLETHORA, the ZERO shopping tool, The PLETHORA Journal, and the micro-grant pool.',
@@ -301,7 +330,7 @@ function ensureInstitutionalPages() {
       <p>PLETHORA is an independent Canadian for-profit social enterprise operating household buying guides and the opt-in ZERO shopping redirect mechanism. We are not a retailer and do not sell, ship, warrant, or service any merchandise purchased on third-party stores. All orders, returns, and customer service inquiries are governed solely by the retailer where you complete checkout.</p>
 
       <h2>2. Relief Pool Participation</h2>
-      <p>Submitting an entry to the Quiet Relief Pool places your name in an automated periodic selection pool funded by settled retail commissions, direct contributions, and private commercial partners. Submitting an entry does not guarantee selection or payout, and duplicate submissions are merged automatically. No purchase is ever required to enter the relief pool.</p>
+      <p>Submitting an entry to the Quiet Relief Pool places your name in an automated periodic selection pool funded by settled retail commissions, direct contributions, and private commercial partners. Selection is randomized and does not guarantee selection or payout, and duplicate submissions are merged automatically. No purchase or fee is ever required to enter or claim funds.</p>
 
       <h2>3. Editorial Content</h2>
       <p>Guides, cost-per-use comparisons, and household notes published in The PLETHORA Journal are provided for general informational purposes. Product pricing, availability, and merchant commission eligibility change without notice.</p>
@@ -335,12 +364,15 @@ function scrubExistingArticles(articles) {
     // 2. Scrub stale 2024/2025 references while keeping historical 2023 AmazonSmile dates intact
     html = fixStaleYears(html);
 
-    // 3. Upgrade footer and remove any stray links
+    // 3. Upgrade footer
     html = html.replace(/<footer>[\s\S]*?<\/footer>/i, updatedFooter);
 
-    // 4. Inject aggregator script if configured and not already present
-    if (AGGREGATOR_SCRIPT && !html.includes(AGGREGATOR_SCRIPT)) {
-      html = html.replace('</head>', `  ${AGGREGATOR_SCRIPT}\n</head>`);
+    // 4. Protect direct partner links (Amazon, eBay, AliExpress) from Skimlinks rewriting
+    html = protectDirectAffiliateLinks(html);
+
+    // 5. Inject Skimlinks script before </body> if not already present anywhere on the page
+    if (AGGREGATOR_SCRIPT && !html.includes(SKIMLINKS_ID)) {
+      html = html.replace(/<\/body>/i, `  ${AGGREGATOR_SCRIPT}\n</body>`);
     }
 
     if (html !== original) {
@@ -349,7 +381,7 @@ function scrubExistingArticles(articles) {
     }
   }
 
-  console.log(`🧹 Scrubbed ${cleanedFiles} existing article file(s) for CSS, ${CURRENT_YEAR} dates, and compliance footers.`);
+  console.log(`🧹 Scrubbed ${cleanedFiles} existing article file(s) for CSS, ${CURRENT_YEAR} dates, noskim protection, and Skimlinks.`);
   return articles;
 }
 
@@ -430,10 +462,10 @@ async function generateArticleContent(topic) {
   const primaryUrl = primary.buildUrl(topic.searchQuery || topic.keyword);
   const secondaryUrl = secondary.buildUrl(topic.searchQuery || topic.keyword);
   const primaryAttrs = primary.direct
-    ? 'class="noskim" data-skimlinks-ignore="true" target="_blank" rel="noopener sponsored"'
+    ? 'class="noskim" data-skimlinks-ignore="true" target="_blank" rel="noopener sponsored noskim"'
     : 'target="_blank" rel="noopener sponsored"';
   const secondaryAttrs = secondary.direct
-    ? 'class="noskim" data-skimlinks-ignore="true" target="_blank" rel="noopener sponsored"'
+    ? 'class="noskim" data-skimlinks-ignore="true" target="_blank" rel="noopener sponsored noskim"'
     : 'target="_blank" rel="noopener sponsored"';
 
   const raw = await callOpenAI([
@@ -475,7 +507,7 @@ Return JSON:
     metaDescription: fixStaleYears(parsed.metaDescription),
     summary: fixStaleYears(parsed.summary),
     directAnswer: fixStaleYears(parsed.directAnswer),
-    bodyHtml: fixStaleYears(parsed.bodyHtml),
+    bodyHtml: protectDirectAffiliateLinks(fixStaleYears(parsed.bodyHtml)),
     primaryUrl,
     primaryLabel: primary.label,
     primaryDirect: primary.direct,
@@ -532,7 +564,9 @@ function renderArticleHtml(meta, content, relatedArticles = []) {
       </section>`
     : '';
 
-  const ctaDirectAttrs = content.primaryDirect ? 'class="btn noskim" data-skimlinks-ignore="true"' : 'class="btn"';
+  const ctaDirectAttrs = content.primaryDirect
+    ? 'class="btn noskim" data-skimlinks-ignore="true" rel="noopener sponsored noskim"'
+    : 'class="btn" rel="noopener sponsored"';
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -597,7 +631,6 @@ function renderArticleHtml(meta, content, relatedArticles = []) {
     footer a { color:var(--pink); text-decoration:none; }
     .disclosure { margin-bottom:10px; font-size:12px; color:var(--muted); }
   </style>
-  ${AGGREGATOR_SCRIPT}
 </head>
 <body>
   <div class="wrap">
@@ -633,7 +666,7 @@ function renderArticleHtml(meta, content, relatedArticles = []) {
     <div class="cta-box">
       <h3 class="serif">About to order? Open your store through ZERO.</h3>
       <p>ZERO is PLETHORA's opt-in shopping doorway. Start your normal ${escapeHtml(content.primaryLabel)} session below—your price stays identical, and built-in retail referral commissions fund PLETHORA's relief initiatives.</p>
-      <a href="${content.primaryUrl}" target="_blank" rel="noopener sponsored" ${ctaDirectAttrs}>Shop ${escapeHtml(content.primaryLabel)} via ZERO &rarr;</a>
+      <a href="${content.primaryUrl}" target="_blank" ${ctaDirectAttrs}>Shop ${escapeHtml(content.primaryLabel)} via ZERO &rarr;</a>
       <a href="/" class="btn outline">Explore PLETHORA</a>
     </div>
 
@@ -642,6 +675,7 @@ function renderArticleHtml(meta, content, relatedArticles = []) {
       <p>&copy; ${CURRENT_YEAR} PLETHORA (#theworldhasplenty). All rights reserved.</p>
     </footer>
   </div>
+  ${AGGREGATOR_SCRIPT}
 </body>
 </html>`;
 }
@@ -690,7 +724,6 @@ function renderArchiveHtml(articles) {
     footer a { color:#6b7280; text-decoration:none; }
     footer a:hover { color:#c106d5; }
   </style>
-  ${AGGREGATOR_SCRIPT}
 </head>
 <body>
   <div class="wrap">
@@ -714,6 +747,7 @@ function renderArchiveHtml(articles) {
       </span>
     </footer>
   </div>
+  ${AGGREGATOR_SCRIPT}
 </body>
 </html>`;
 }
@@ -774,9 +808,8 @@ async function pingIndexNow(newUrls) {
 async function run() {
   if (!fs.existsSync(ARTICLES_DIR)) fs.mkdirSync(ARTICLES_DIR, { recursive: true });
 
-  // Step 1: Publish / refresh standalone About, Disclosure, Privacy, and Terms pages
   ensureInstitutionalPages();
-  console.log('✓ Published /about/, /disclosure/, /privacy/, and /terms/.');
+  console.log('✓ Published /about/, /disclosure/, /privacy/, and /terms/ with Skimlinks.');
 
   let articles = [];
   if (fs.existsSync(MANIFEST_PATH)) {
@@ -787,12 +820,10 @@ async function run() {
     }
   }
 
-  // Step 2: Scrub existing articles (CSS reset, 2024/2025 dates, compliance footers)
   articles = scrubExistingArticles(articles);
 
   const existingSlugs = new Set(articles.map(a => a.slug));
 
-  // Step 3: Publish fresh current-year multi-retailer articles
   console.log(`🚀 Generating ${ARTICLES_PER_RUN} new ${CURRENT_YEAR} SEO/GEO articles...`);
   const topics = await generateTopicBatch([...existingSlugs], ARTICLES_PER_RUN);
   const newlyPublishedUrls = [];
