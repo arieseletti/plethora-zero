@@ -49,7 +49,7 @@
       }
     }
 
-    /* Quiet Install Strip (Pink-on-White, session-dismissible, permanently hidden when installed) */
+    /* Quiet Install Strip */
     .install-strip {
       background: var(--bg-tint);
       border-bottom: 1px solid var(--pink-line);
@@ -278,8 +278,10 @@
       display: inline-block;
       text-align: center;
       white-space: nowrap;
+      font-family: inherit;
     }
     .launch-btn:hover { background: var(--pink-dark); }
+    .launch-btn:disabled { opacity: 0.7; cursor: not-allowed; }
     .launch-btn.outline {
       background: #ffffff;
       color: var(--pink);
@@ -395,7 +397,7 @@
       gap: 20px;
       margin-top: 20px;
     }
-    .narrow-wrap { max-width: 560px; margin: 0 auto; }
+    .narrow-wrap { max-width: 620px; margin: 0 auto; }
     .info-card {
       background: #ffffff;
       border: 1px solid var(--line);
@@ -418,17 +420,229 @@
     .article-read-link { font-size: 13.5px; font-weight: 600; color: var(--pink); text-decoration: none; }
     .article-read-link:hover { text-decoration: underline; }
 
-    .form-stack { display: flex; flex-direction: column; gap: 12px; }
+    /* Relief Page Process Strip, Rules, & Confirmation */
+    .relief-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .relief-step {
+      background: var(--bg-subtle);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .step-num {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--pink);
+      margin-bottom: 6px;
+    }
+    .relief-step h3 {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .relief-step p {
+      font-size: 13.5px;
+      color: var(--body);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .form-stack { display: flex; flex-direction: column; gap: 14px; }
+    .field-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
     .form-input {
       width: 100%;
       padding: 12px 14px;
       border: 1px solid #d1d5db;
       border-radius: 8px;
       font-size: 14px;
+      font-family: inherit;
       background: var(--bg-subtle);
       color: var(--ink);
     }
     .form-input:focus { outline: none; border-color: var(--pink); background: #ffffff; }
+
+    .rules-box {
+      background: var(--bg-tint);
+      border: 1px solid var(--pink-line);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      font-size: 13.5px;
+      color: var(--body);
+      line-height: 1.58;
+    }
+    .rules-box strong.rules-title {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--pink);
+      margin-bottom: 8px;
+    }
+    .rules-box ul {
+      margin: 0 0 0 18px;
+    }
+    .rules-box li {
+      margin-bottom: 6px;
+    }
+    .rules-box li:last-child {
+      margin-bottom: 0;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--body);
+      line-height: 1.5;
+      cursor: pointer;
+    }
+    .check-row input[type="checkbox"] {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--pink);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .hp-field {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    .form-error {
+      display: none;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .form-error a { color: #991b1b; font-weight: 600; }
+
+    .form-footnote {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-top: 14px;
+    }
+    .form-footnote a { color: var(--pink); text-decoration: none; font-weight: 500; }
+    .form-footnote a:hover { text-decoration: underline; }
+
+    /* Relief Confirmation Panel */
+    .confirm-card {
+      display: none;
+      background: #ffffff;
+      border: 1px solid var(--pink-line);
+      border-top: 3px solid var(--pink);
+      border-radius: 12px;
+      padding: 30px 28px;
+      box-shadow: 0 10px 32px rgba(193, 6, 213, 0.05);
+    }
+    .confirm-card.open { display: block; }
+    .print-brand {
+      display: none;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--pink);
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .confirm-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      background: var(--bg-tint);
+      border: 1px solid var(--pink-line);
+      margin-bottom: 14px;
+    }
+    .confirm-card h2 {
+      font-size: 28px;
+      line-height: 1.22;
+      font-weight: 500;
+      color: var(--pink);
+      margin-bottom: 10px;
+    }
+    .confirm-lead {
+      font-size: 15px;
+      color: var(--body);
+      margin-bottom: 20px;
+    }
+    .confirm-grid {
+      background: var(--bg-subtle);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 20px;
+      margin-bottom: 22px;
+    }
+    .confirm-item span {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .confirm-item strong {
+      font-size: 14px;
+      color: var(--ink);
+      font-weight: 600;
+      word-break: break-word;
+    }
+    .confirm-next {
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+      margin-bottom: 22px;
+    }
+    .confirm-next h3 {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+    .confirm-next ul {
+      margin: 0 0 0 18px;
+      font-size: 13.5px;
+      color: var(--body);
+      line-height: 1.6;
+    }
+    .confirm-next li { margin-bottom: 7px; }
+    .confirm-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .confirm-actions .launch-btn { flex: 1 1 180px; }
 
     .tier-stack { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
     .tier-btn {
@@ -539,11 +753,23 @@
       .store-select, .launch-btn { width: 100%; }
       .mandate-strip { grid-template-columns: 1fr; padding: 20px; }
       .mandate-col + .mandate-col { border-left: none; border-top: 1px solid var(--line); padding-left: 0; padding-top: 18px; }
+      .relief-steps { grid-template-columns: 1fr; }
+      .confirm-grid { grid-template-columns: 1fr; }
+      .confirm-card { padding: 22px 20px; }
       .digest-box { padding: 20px; }
       .digest-input { min-width: 0; flex: 1 1 180px; }
     }
+
+    @media print {
+      #installStrip, header, footer, #reliefHero, #reliefSteps, #reliefFormCard, .no-print, .modal-backdrop {
+        display: none !important;
+      }
+      body { background: #FFFFFF !important; }
+      .container { padding: 20px 0 !important; max-width: 100% !important; }
+      .confirm-card { display: block !important; box-shadow: none !important; border: 1px solid #d1d5db !important; }
+      .print-brand { display: block !important; }
+    }
   </style>
-  <!-- AGGREGATOR_SCRIPT_SLOT: Paste your single Skimlinks or Sovrn Commerce <script> tag here once approved -->
 </head>
 <body>
 
@@ -670,23 +896,141 @@
 
     <!-- TAB 3: REQUEST RELIEF -->
     <section id="reliefTab" class="tab-panel">
-      <div class="hero">
+      <div class="hero" id="reliefHero">
         <span class="eyebrow">Quiet &middot; Simple &middot; Dignified</span>
         <h1 class="serif">We do not rank need. We do not require proof.</h1>
-        <p>PLETHORA (#theworldhasplenty) was built on a straightforward premise: people having a tight month should not have to perform their hardship just to receive a little breathing room.</p>
+        <p>PLETHORA (#theworldhasplenty) provides periodic $250 household micro-grants drawn at random from an active pool—no personal essays, bank statements, or verification hoops.</p>
+      </div>
+
+      <!-- 3-STEP PROCESS -->
+      <div class="relief-steps" id="reliefSteps">
+        <div class="relief-step">
+          <div class="step-num">Step 01</div>
+          <h3>Enter Once</h3>
+          <p>Submit basic contact details below. No purchase is required, and duplicate entries are merged automatically without improving odds.</p>
+        </div>
+        <div class="relief-step">
+          <div class="step-num">Step 02</div>
+          <h3>Random Selection</h3>
+          <p>As settled funds accumulate from ZERO shopping sessions, direct backing, and partners, recipients are drawn at random. Entry does not guarantee selection.</p>
+        </div>
+        <div class="relief-step">
+          <div class="step-num">Step 03</div>
+          <h3>Contact &amp; Payout</h3>
+          <p>Selected recipients are contacted directly with private $250 claim instructions via the email or mobile number provided. No fee or password is ever requested.</p>
+        </div>
       </div>
 
       <div class="narrow-wrap">
-        <div class="info-card" style="border-top:3px solid var(--pink);">
-          <h3>Experiencing a Tight Month? Request Quiet Relief</h3>
-          <p>No emotional essays, no bank statements, and no verification hoops. Enter your details once below to join the periodic $250 micro-grant draw pool. Duplicate entries are automatically merged.</p>
-          <form class="form-stack" onsubmit="submitReliefApplication(event)">
-            <input type="text" id="appName" class="form-input" required placeholder="Full Name">
-            <input type="email" id="appEmail" class="form-input" required placeholder="Email Address (for micro-grant claim link)">
-            <input type="tel" id="appPhone" class="form-input" required placeholder="Mobile Phone Number (e.g., +1 416-555-0199)">
-            <input type="text" id="appRegion" class="form-input" required placeholder="City &amp; Country (e.g., Toronto, Canada)">
-            <button type="submit" id="appSubmitBtn" class="launch-btn" style="width:100%;">Enter Quiet Relief Pool &rarr;</button>
+        <!-- RELIEF ENTRY FORM -->
+        <div class="info-card" id="reliefFormCard" style="border-top:3px solid var(--pink);">
+          <h3>Request Entry Into the Quiet Relief Pool</h3>
+          <p>Review the selection terms below, then submit your details once to be included in upcoming periodic draws.</p>
+
+          <div class="rules-box">
+            <strong class="rules-title">How Selection &amp; Payment Work</strong>
+            <ul>
+              <li><strong>Not guaranteed:</strong> Submitting an entry places you in the draw pool; selection is randomized and not guaranteed.</li>
+              <li><strong>Timing &amp; pool balance:</strong> Draws happen periodically as funds settle into the relief pool, so the number of recipients selected per cycle varies.</li>
+              <li><strong>One active entry:</strong> Your entry stays in the pool across future draws until removed or selected. Duplicate submissions are merged automatically.</li>
+              <li><strong>Notifications:</strong> Only selected recipients are contacted each cycle—we do not send non-selection notices.</li>
+              <li><strong>How funds are delivered:</strong> Selected recipients receive private claim instructions for the $250 allocation (via electronic transfer such as Interac e-Transfer where supported, or an agreed direct claim method). PLETHORA never asks for banking logins, passwords, or payment to claim.</li>
+            </ul>
+          </div>
+
+          <form class="form-stack" id="reliefForm" onsubmit="submitReliefApplication(event)">
+            <div class="field-group">
+              <label class="form-label" for="appName">Full Name</label>
+              <input type="text" id="appName" class="form-input" required autocomplete="name" placeholder="First and last name">
+            </div>
+            <div class="field-group">
+              <label class="form-label" for="appEmail">Email Address</label>
+              <input type="email" id="appEmail" class="form-input" required autocomplete="email" placeholder="Used for claim instructions if selected">
+            </div>
+            <div class="field-group">
+              <label class="form-label" for="appPhone">Mobile Phone Number</label>
+              <input type="tel" id="appPhone" class="form-input" required autocomplete="tel" placeholder="e.g., +1 416-555-0199">
+            </div>
+            <div class="field-group">
+              <label class="form-label" for="appRegion">City &amp; Country</label>
+              <input type="text" id="appRegion" class="form-input" required placeholder="e.g., Toronto, Canada">
+            </div>
+
+            <!-- Anti-spam honeypot -->
+            <div class="hp-field" aria-hidden="true">
+              <label for="appWebsite">Leave blank</label>
+              <input type="text" id="appWebsite" tabindex="-1" autocomplete="off">
+            </div>
+
+            <label class="check-row" for="appAck">
+              <input type="checkbox" id="appAck" required>
+              <span>I understand that submitting an entry does not guarantee selection or payout, that $250 micro-grants are awarded through periodic random selection as pool funds allow, and that duplicate entries are merged automatically.</span>
+            </label>
+
+            <div class="form-error" id="reliefError" role="alert">
+              We could not confirm submission due to a connection issue. Please try again in a moment, or email <a href="mailto:connect@theworldhasplenty.org">connect@theworldhasplenty.org</a> with your name, city, and phone number.
+            </div>
+
+            <button type="submit" id="appSubmitBtn" class="launch-btn" style="width:100%;">Submit Relief Pool Entry &rarr;</button>
           </form>
+
+          <p class="form-footnote">No purchase is ever required to enter. We do not sell applicant information or request hardship documentation. See our <a href="/privacy/">Privacy Policy</a> and <a href="/terms/">Terms of Use</a>. To update or remove an entry at any time, email <a href="mailto:connect@theworldhasplenty.org">connect@theworldhasplenty.org</a>.</p>
+        </div>
+
+        <!-- ON-PAGE CONFIRMATION PANEL (SHOWN AFTER SUBMIT) -->
+        <div class="confirm-card" id="reliefConfirmationCard" role="status" aria-live="polite">
+          <div class="print-brand">PLETHORA // #theworldhasplenty &mdash; Quiet Relief Pool Confirmation</div>
+          <div class="confirm-badge" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c106d5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <span class="eyebrow" style="display:block;margin-bottom:6px;">Entry Received</span>
+          <h2 class="serif">You are entered in the Quiet Relief Pool.</h2>
+          <p class="confirm-lead" id="confirmEmailNote"></p>
+
+          <div class="confirm-grid">
+            <div class="confirm-item">
+              <span>Reference Number</span>
+              <strong id="confirmRef">&mdash;</strong>
+            </div>
+            <div class="confirm-item">
+              <span>Status</span>
+              <strong>Active Draw Pool</strong>
+            </div>
+            <div class="confirm-item">
+              <span>Name</span>
+              <strong id="confirmName">&mdash;</strong>
+            </div>
+            <div class="confirm-item">
+              <span>Email</span>
+              <strong id="confirmEmail">&mdash;</strong>
+            </div>
+            <div class="confirm-item">
+              <span>Location</span>
+              <strong id="confirmRegion">&mdash;</strong>
+            </div>
+            <div class="confirm-item">
+              <span>Date Submitted</span>
+              <strong id="confirmDate">&mdash;</strong>
+            </div>
+          </div>
+
+          <div class="confirm-next">
+            <h3>What Happens Next</h3>
+            <ul>
+              <li><strong>Random selection, not guaranteed:</strong> Your entry is placed in the periodic draw pool alongside other submissions. Allocations are chosen at random based on available settled funds, so selection and payout are not guaranteed.</li>
+              <li><strong>No need to re-submit:</strong> Your entry stays eligible across draws until selected or removed. Duplicate entries are automatically merged and do not improve selection odds.</li>
+              <li><strong>How you will be contacted:</strong> Only selected recipients are notified each cycle, using the email address or mobile phone number above.</li>
+              <li><strong>How payout works:</strong> If selected, you will receive private claim instructions for the $250 micro-grant (via electronic transfer such as Interac e-Transfer where supported, or an agreed direct claim method). PLETHORA never asks for banking passwords, government IDs on this site, or fees to claim funds.</li>
+              <li><strong>Updates or removal:</strong> Email <a href="mailto:connect@theworldhasplenty.org" style="color:var(--pink);font-weight:600;text-decoration:none;">connect@theworldhasplenty.org</a> with your reference number to correct your details or leave the pool.</li>
+            </ul>
+          </div>
+
+          <div class="confirm-actions no-print">
+            <button type="button" class="launch-btn" onclick="window.print()">Save / Print Confirmation</button>
+            <button type="button" class="launch-btn outline" onclick="switchTab('homeTab', document.getElementById('nav-homeTab'))">Return to Overview</button>
+          </div>
         </div>
       </div>
     </section>
@@ -751,7 +1095,7 @@
       <h2 class="serif" id="redirectStoreTitle" style="font-size:26px;margin-bottom:8px;color:var(--pink);">Opening Store...</h2>
       <p style="font-size:14px;color:var(--body);">Your session is routed through ZERO. Standard retail referral commissions from this checkout help fund PLETHORA's relief initiatives at <strong>$0.00 cost to you</strong>.</p>
       <div class="progress-track"><div class="progress-bar" id="redirectBar"></div></div>
-      <p style="font-size:12px;color:var(--muted);">If your app or tab did not open automatically, <a href="#" id="manualRedirectLink" target="_blank" rel="noopener sponsored" style="color:var(--pink);font-weight:600;">click here to continue</a>.</p>
+      <p style="font-size:12px;color:var(--muted);">If your app or tab did not open automatically, <a href="#" id="manualRedirectLink" class="noskim" data-skimlinks-ignore="true" target="_blank" rel="noopener sponsored noskim" style="color:var(--pink);font-weight:600;">click here to continue</a>.</p>
       <button class="close-chip" style="margin-top:14px;" onclick="closeModal('redirectModal')">Close Window</button>
     </div>
   </div>
@@ -776,9 +1120,11 @@
     const ALI_LINK = 'https://s.click.aliexpress.com/e/_c4Ptg7xH';
     const PLETHORA_WEBHOOK = 'https://hook.us2.make.com/rza1hdbpqwinr3lmqgimwf2h3cs9tw3o';
 
-    // Once approved by Sovrn Commerce or Skimlinks, paste your universal redirect prefix below:
-    // Example (Skimlinks): 'https://go.skimresources.com/?id=YOUR_ID&url='
-    // Example (Sovrn):     'https://redirect.viglink.com/?key=YOUR_KEY&u='
+    // Flip to true once automated receipt emails are enabled in Make.com (or another mail endpoint)
+    const RECEIPT_EMAILS_LIVE = false;
+
+    // Keep empty while Skimlinks approval is pending.
+    // Once approved, paste: 'https://go.skimresources.com/?id=314777X1803613&url='
     const AGGREGATOR_REDIRECT_PREFIX = '';
 
     // Hide top install strip permanently when launched from Home Screen, or temporarily for this session if dismissed
@@ -805,9 +1151,24 @@
       });
     })();
 
-    // If visitor lands via /ZERO or /zero redirect, focus straight on the ZERO tool
-    (function checkZeroRoute() {
+    // Route direct links such as /zero, ?tab=relief, or #relief
+    (function checkInitialRoute() {
       const p = window.location.pathname.toLowerCase();
+      const params = new URLSearchParams(window.location.search);
+      const tabParam = (params.get('tab') || window.location.hash.replace('#', '')).toLowerCase();
+
+      const tabMap = {
+        relief: 'reliefTab',
+        journal: 'journalTab',
+        contribute: 'contributeTab'
+      };
+
+      if (tabMap[tabParam]) {
+        const targetId = tabMap[tabParam];
+        switchTab(targetId, document.getElementById('nav-' + targetId));
+        return;
+      }
+
       if (p === '/zero' || p === '/zero/') {
         const card = document.getElementById('zero-tool');
         if (card) {
@@ -838,9 +1199,22 @@
       return AGGREGATOR_REDIRECT_PREFIX + encodeURIComponent(rawUrl);
     }
 
-    function triggerRedirect(storeName, targetUrl) {
+    function triggerRedirect(storeName, targetUrl, isDirect) {
       document.getElementById('redirectStoreTitle').textContent = 'Opening ' + storeName + '...';
-      document.getElementById('manualRedirectLink').href = targetUrl;
+      const manualLink = document.getElementById('manualRedirectLink');
+      manualLink.href = targetUrl;
+
+      // Explicitly block Skimlinks from rewriting direct partners (Amazon, eBay, AliExpress)
+      if (isDirect) {
+        manualLink.classList.add('noskim');
+        manualLink.setAttribute('data-skimlinks-ignore', 'true');
+        manualLink.setAttribute('rel', 'noopener sponsored noskim');
+      } else {
+        manualLink.classList.remove('noskim');
+        manualLink.removeAttribute('data-skimlinks-ignore');
+        manualLink.setAttribute('rel', 'noopener sponsored');
+      }
+
       const bar = document.getElementById('redirectBar');
       bar.style.width = '0%';
       openModal('redirectModal');
@@ -871,38 +1245,93 @@
 
       const target = routes[store] || routes.amazon;
       const finalUrl = wrapWithAggregator(target.url, target.direct);
-      triggerRedirect(target.name, finalUrl);
+      triggerRedirect(target.name, finalUrl, target.direct);
     }
 
     function saveLedgerEmail(e) {
       e.preventDefault();
-      const email = document.getElementById('ledgerEmail').value.trim();
+      const emailInput = document.getElementById('ledgerEmail');
+      const email = emailInput.value.trim();
       if (!email) return;
       const btn = document.getElementById('ledgerBtn');
       btn.textContent = 'Joined Dispatch';
       btn.style.background = '#111827';
+      btn.disabled = true;
+      emailInput.disabled = true;
       const url = PLETHORA_WEBHOOK + '?role=SUPPORTER&email=' + encodeURIComponent(email);
       fetch(url, { mode: 'no-cors' });
     }
 
+    function generateRefId() {
+      const ymd = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let code = '';
+      for (let i = 0; i < 4; i++) {
+        code += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return 'PL-' + ymd + '-' + code;
+    }
+
     function submitReliefApplication(e) {
       e.preventDefault();
+
+      // Silently ignore bot submissions hitting the hidden honeypot
+      const hp = document.getElementById('appWebsite');
+      if (hp && hp.value.trim()) return;
+
       const name = document.getElementById('appName').value.trim();
       const email = document.getElementById('appEmail').value.trim();
       const phone = document.getElementById('appPhone').value.trim();
       const region = document.getElementById('appRegion').value.trim();
-      if (!email || !name) return;
+      const ack = document.getElementById('appAck').checked;
+      if (!email || !name || !phone || !region || !ack) return;
+
       const btn = document.getElementById('appSubmitBtn');
-      btn.textContent = 'Registered in Quiet Relief Pool';
-      btn.style.background = '#111827';
+      const errBox = document.getElementById('reliefError');
+      errBox.style.display = 'none';
       btn.disabled = true;
-      const url = PLETHORA_WEBHOOK
-        + '?role=APPLICANT'
-        + '&name=' + encodeURIComponent(name)
-        + '&email=' + encodeURIComponent(email)
-        + '&phone=' + encodeURIComponent(phone)
-        + '&city_region=' + encodeURIComponent(region);
-      fetch(url, { mode: 'no-cors' });
+      btn.textContent = 'Submitting Entry...';
+
+      const refId = generateRefId();
+      const now = new Date();
+      const submittedAt = now.toISOString();
+      const dateDisplay = now.toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' });
+
+      const params = new URLSearchParams({
+        role: 'APPLICANT',
+        ref_id: refId,
+        submitted_at: submittedAt,
+        send_receipt: RECEIPT_EMAILS_LIVE ? 'true' : 'false',
+        name: name,
+        email: email,
+        phone: phone,
+        city_region: region
+      });
+
+      fetch(PLETHORA_WEBHOOK + '?' + params.toString(), { method: 'GET', mode: 'no-cors' })
+        .then(() => {
+          document.getElementById('confirmRef').textContent = refId;
+          document.getElementById('confirmName').textContent = name;
+          document.getElementById('confirmEmail').textContent = email;
+          document.getElementById('confirmRegion').textContent = region;
+          document.getElementById('confirmDate').textContent = dateDisplay;
+
+          const emailNote = document.getElementById('confirmEmailNote');
+          emailNote.textContent = RECEIPT_EMAILS_LIVE
+            ? 'We have recorded your entry and sent a confirmation receipt to ' + email + '. Keep your reference number below for your records.'
+            : 'We have recorded your submission details below. Please save or print this confirmation page for your records—your reference number identifies this entry.';
+
+          document.getElementById('reliefSteps').style.display = 'none';
+          document.getElementById('reliefFormCard').style.display = 'none';
+          const confirmCard = document.getElementById('reliefConfirmationCard');
+          confirmCard.classList.add('open');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        })
+        .catch(() => {
+          errBox.style.display = 'block';
+          btn.disabled = false;
+          btn.textContent = 'Submit Relief Pool Entry \u2192';
+        });
     }
 
     // Dynamically load latest published PLETHORA Journal articles
@@ -934,5 +1363,6 @@
       })
       .catch(() => {});
   </script>
+  <script type="text/javascript" src="https://s.skimresources.com/js/314777X1803613.skimlinks.js"></script>
 </body>
 </html>
